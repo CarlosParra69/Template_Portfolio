@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { CursorLens } from "@/components/effects/cursor-lens";
 import { GlassFilter } from "@/components/effects/glass-filter";
+import { LiquidCanvas } from "@/components/effects/liquid-canvas";
 import { ui } from "@/lib/content";
 import { cx } from "@/lib/cx";
 import "./globals.css";
@@ -22,7 +24,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <GlassFilter />
+        <LiquidCanvas />
         {children}
+        <CursorLens />
       </body>
     </html>
   );
