@@ -10,7 +10,7 @@ export function MobileMenu({ items, label }: { items: { href: string; label: str
       <button type="button" popoverTarget={MENU_ID} aria-label={label} className="icon-btn lg:hidden">
         <Menu aria-hidden="true" className="size-5" />
       </button>
-      <nav id={MENU_ID} popover="auto" aria-label={label} className="menu-popover">
+      <nav id={MENU_ID} popover="auto" aria-label={label} className="glass glass-strong menu-popover">
         <ul className="flex flex-col">
           {items.map((item) => (
             <li key={item.href}>

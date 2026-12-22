@@ -15,12 +15,12 @@ const navigation = [
 export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3">
-      <GlassPanel className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full! pr-2 pl-5">
+      <GlassPanel className="glass-strong mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full! pr-2 pl-5">
         <a href="#inicio" className="display text-lg font-bold">
           {profile.name}
         </a>
         <nav aria-label={ui.navLabel} className="hidden lg:block">
-          <ul className="flex gap-1 text-sm text-muted">
+          <ul className="flex gap-1 text-sm text-stone-300">
             {navigation.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-paper">
