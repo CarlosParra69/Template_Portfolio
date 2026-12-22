@@ -1,5 +1,6 @@
 import { Download, Mail } from "lucide-react";
 import Image from "next/image";
+import { Terminal } from "@/components/terminal/terminal";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { profile, ui } from "@/lib/content";
 
@@ -37,6 +38,7 @@ export function Hero() {
           </a>
         </div>
       </div>
+      <Terminal />
     </section>
   );
 }
