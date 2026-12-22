@@ -1,2 +1,5 @@
 allowBuilds:
-  sharp: set this to true or false
+  sharp: true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.95.0
