@@ -657,7 +657,11 @@
     background: var(--color-red);
   }
 
-  /* Galería: scroll-snap en todos los navegadores; botones y marcadores donde existan. */
+  /* Galería: scroll-snap en todos los navegadores; flechas y puntos en gallery-controls.tsx. */
+  .gallery-frame {
+    position: relative;
+  }
+
   .gallery {
     display: grid;
     grid-auto-flow: column;
@@ -676,6 +680,12 @@
     border-radius: 1.25rem;
     border: 1px solid rgb(255 255 255 / 0.12);
     background: #fff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery {
+      scroll-behavior: smooth;
+    }
   }
 
   .steps {

@@ -224,6 +224,8 @@ export const ui: Record<string, string> = {
   liveDemo: "Ver en producción",
   modelRepo: "Código del modelo (versión inicial)",
   galleryLabel: "Capturas del Placement Test",
+  galleryPrev: "Captura anterior",
+  galleryNext: "Captura siguiente",
   contributionsTitle: "Lo que construí",
   gradingTitle: "Cómo califica la IA",
   gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { placementTest } from "../lib/content";
 
 // Se fija siempre: Chrome hereda el ajuste del sistema y la prueba no puede depender de él.
 async function transparency(page: Page, value: "reduce" | "no-preference") {
@@ -101,4 +102,26 @@ test("al retroceder con el teclado, el foco no queda bajo el encabezado", async 
     if (name) covered.push(name);
   }
   expect(covered).toEqual([]);
+});
+
+test("con mouse, la galería avanza con una flecha y muestra un punto por captura", async ({ page }) => {
+  await page.goto("/");
+  const gallery = page.locator(".gallery");
+  await gallery.scrollIntoViewIfNeeded();
+  // Las flechas y los puntos son pseudoelementos: se buscan en el árbol de accesibilidad de Chrome.
+  const session = await page.context().newCDPSession(page);
+  const { nodes } = await session.send("Accessibility.getFullAXTree");
+  const named = (name: string) => nodes.find((node) => node.name?.value === name && !node.ignored);
+  const next = named("Captura siguiente");
+  expect(next?.role?.value).toBe("button");
+  // Chrome expone cada punto como un enlace con el nombre de su captura.
+  for (const shot of placementTest.shots) {
+    const dot = nodes.find((node) => node.role?.value === "link" && node.name?.value === shot.alt);
+    expect(dot, shot.alt).toBeDefined();
+  }
+
+  const { model } = await session.send("DOM.getBoxModel", { backendNodeId: next!.backendDOMNodeId! });
+  const [left, top, , , right, bottom] = model.content;
+  await page.mouse.click((left + right) / 2, (top + bottom) / 2);
+  await expect.poll(() => gallery.evaluate((el) => el.scrollLeft)).toBeGreaterThan(200);
 });

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/
 import { CursorLens } from "@/components/effects/cursor-lens";
 import { GlassFilter } from "@/components/effects/glass-filter";
 import { LiquidCanvas } from "@/components/effects/liquid-canvas";
+import { InlineScript } from "@/components/ui/inline-script";
 import { ui } from "@/lib/content";
 import { cx } from "@/lib/cx";
 import "./globals.css";
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es" className={cx(display.variable, body.variable, mono.variable)} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: detectRefraction }} />
+        <InlineScript html={detectRefraction} />
       </head>
       <body>
         <GlassFilter />
