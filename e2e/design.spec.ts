@@ -60,3 +60,45 @@ test("usa las tipografías del diseño", async ({ page }) => {
   expect(await family("h1")).toMatch(/Bricolage/i);
   expect(await family("body")).toMatch(/Instrument/i);
 });
+
+for (const width of [360, 390]) {
+  test(`a ${width} px el correo no se parte dentro del dominio`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const lines = await page.locator('#contacto a[href^="mailto:"] .text-muted').evaluate((el) => {
+      const tops = new Set<number>();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let inDomain = false;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? "";
+        for (let i = 0; i < text.length; i++) {
+          inDomain ||= text[i] === "@";
+          if (!inDomain) continue;
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          tops.add(Math.round(range.getBoundingClientRect().top));
+        }
+      }
+      return tops.size;
+    });
+    expect(lines).toBe(1);
+  });
+}
+
+test("al retroceder con el teclado, el foco no queda bajo el encabezado", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // desplazamiento instantáneo
+  await page.goto("/");
+  await page.locator("#contacto a").last().focus();
+  const covered: string[] = [];
+  for (let i = 0; i < 16; i++) {
+    await page.keyboard.press("Shift+Tab");
+    const name = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      const header = document.querySelector("header .glass")!.getBoundingClientRect();
+      return el.getBoundingClientRect().top < header.bottom ? el.innerText || el.tagName : null;
+    });
+    if (name) covered.push(name);
+  }
+  expect(covered).toEqual([]);
+});

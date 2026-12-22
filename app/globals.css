@@ -17,6 +17,8 @@
   html {
     color-scheme: dark;
     background: var(--color-ink);
+    /* Alto del encabezado fijo: ni las anclas ni el foco quedan debajo. */
+    scroll-padding-top: 5.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -40,10 +42,6 @@
   :focus-visible {
     outline: 2px solid var(--color-rose);
     outline-offset: 3px;
-  }
-
-  section[id] {
-    scroll-margin-top: 5.5rem;
   }
 }
 

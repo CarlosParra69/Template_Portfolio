@@ -4,6 +4,8 @@ import { BrandIcon } from "@/components/ui/brand-icon";
 import { profile, ui } from "@/lib/content";
 
 export function Contact() {
+  // El correo solo puede partirse antes de la @, nunca dentro del dominio.
+  const [mailbox, domain] = profile.email.split("@");
   return (
     <section id="contacto" aria-labelledby="titulo-contacto" className="shell section">
       <SectionTitle id="titulo-contacto" text={ui.contactTitle} className="display text-[clamp(3.5rem,11vw,8rem)] leading-none font-extrabold" />
@@ -23,7 +25,11 @@ export function Contact() {
             <Mail aria-hidden="true" className="size-5" />
             <span className="min-w-0">
               <span className="block font-semibold">{ui.email}</span>
-              <span className="block break-all text-muted">{profile.email}</span>
+              <span className="block wrap-anywhere text-muted">
+                {mailbox}
+                <wbr />
+                {`@${domain}`}
+              </span>
             </span>
           </a>
         </li>
