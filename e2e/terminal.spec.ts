@@ -34,7 +34,7 @@ test("el botón cv descarga el currículum", async ({ page }) => {
 test("proyectos desplaza hasta el proyecto y clear limpia", async ({ page }) => {
   await ready(page);
   await run(page, "proyectos");
-  await expect(page.locator("#placement-test h2")).toBeInViewport();
+  await expect(page.locator("#titulo-proyecto")).toBeInViewport();
   await run(page, "clear");
   await expect(log(page)).toBeEmpty();
 });

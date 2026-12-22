@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { GlassPanel } from "@/components/ui/glass-panel";
+import { HowItWorks } from "@/components/ui/how-it-works";
 import { share } from "@/lib/commits";
 import { commitStats, ui } from "@/lib/content";
 import { cx } from "@/lib/cx";
@@ -84,6 +85,9 @@ export function CommitDonut() {
             ))}
           </ul>
           <figcaption className="mt-4 text-sm text-muted">{ui.chartNote}</figcaption>
+          <div className="mt-4">
+            <HowItWorks id="donut" />
+          </div>
         </div>
       </div>
 

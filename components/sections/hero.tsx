@@ -2,6 +2,7 @@ import { Download, Mail } from "lucide-react";
 import Image from "next/image";
 import { Terminal } from "@/components/terminal/terminal";
 import { BrandIcon } from "@/components/ui/brand-icon";
+import { HowItWorks } from "@/components/ui/how-it-works";
 import { profile, ui } from "@/lib/content";
 
 export function Hero() {
@@ -38,7 +39,12 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <Terminal />
+      <div className="min-w-0">
+        <Terminal />
+        <div className="mt-3 flex justify-end">
+          <HowItWorks id="terminal" />
+        </div>
+      </div>
     </section>
   );
 }

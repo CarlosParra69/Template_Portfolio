@@ -281,4 +281,28 @@ export const ui: Record<string, string> = {
   terminalGoingProjects: "Abriendo el proyecto destacado…",
   terminalGoingExperience: "Abriendo la experiencia…",
   terminalDownloadingCv: "Descargando el CV…",
+  techniquesIntro: "Así está hecho cada efecto:",
+};
+
+export const techniqueTexts = {
+  glass: {
+    name: "Vidrio líquido",
+    how: "Cada panel desenfoca y satura lo que hay detrás. En Chromium, además, un filtro SVG desplaza los píxeles de los bordes con un mapa de color, como una lente; en otros navegadores queda el esmerilado.",
+  },
+  liquid: {
+    name: "Fondo líquido",
+    how: "Un shader WebGL2 propio, sin librerías: ruido deformado por otro ruido y brillos calculados con la pendiente de la superficie. Corre a media resolución y 30 cuadros por segundo, se pausa si la pestaña no está a la vista y el cursor lo empuja.",
+  },
+  terminal: {
+    name: "Terminal interactiva",
+    how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami y, con movimiento reducido, responde de inmediato.",
+  },
+  cursor: {
+    name: "Cursor magnético",
+    how: "Una lente sigue al cursor, toma la forma de botones y enlaces y atrae unos píxeles a los más pequeños. En pantallas táctiles se cambia por una onda donde tocas.",
+  },
+  donut: {
+    name: "Gráfica de commits",
+    how: "Dos círculos SVG con el trazo cortado a la medida de cada autor. Los porcentajes usan el método del resto mayor para sumar 100.",
+  },
 };

@@ -448,6 +448,102 @@
     font-size: 14px;
   }
 
+  .rules-file {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .rules-file figcaption {
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    padding: 0.625rem 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .rules-file ul {
+    padding: 0.875rem 1.25rem 1.25rem;
+  }
+
+  .rules-file li {
+    position: relative;
+    margin-block: 0.625rem;
+    padding-left: 1.5rem;
+    text-wrap: pretty;
+  }
+
+  .rules-file li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--color-rose);
+  }
+
+  .how-button {
+    display: inline-flex;
+    min-height: 2.25rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgb(251 113 133 / 0.45);
+    border-radius: 9999px;
+    background: rgb(12 10 9 / 0.5);
+    padding: 0.25rem 0.875rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .how-button:hover {
+    border-color: var(--color-rose);
+    background: rgb(225 29 72 / 0.18);
+  }
+
+  /* El diálogo necesita su propia posición: .glass la pondría relativa. */
+  .technique-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(36rem, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .technique-dialog::backdrop {
+    background: rgb(12 10 9 / 0.65);
+  }
+
+  .technique-dialog[open] {
+    animation: dialog-in 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  @keyframes dialog-in {
+    from {
+      scale: 0.96;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .technique-dialog[open] {
+      animation: none;
+    }
+  }
+
+  .code-block {
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background: rgb(0 0 0 / 0.45);
+    padding: 0.875rem 1rem;
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
   .menu-popover {
     position: fixed;
     inset: 4.75rem 0.75rem auto auto;
