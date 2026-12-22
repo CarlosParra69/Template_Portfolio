@@ -1,0 +1,73 @@
+import { ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { BrandIcon } from "@/components/ui/brand-icon";
+import { placementTest, ui } from "@/lib/content";
+
+export function FeaturedProject() {
+  return (
+    <section id="placement-test" aria-labelledby="titulo-proyecto" className="shell section">
+      <h2 id="titulo-proyecto" className="title">
+        {placementTest.title}
+      </h2>
+      <p className="lead">{placementTest.summary}</p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <a href={placementTest.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+          {ui.liveDemo}
+          <ExternalLink aria-hidden="true" className="size-4" />
+        </a>
+        <a href={placementTest.modelRepoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
+          <BrandIcon slug="github" className="size-4" />
+          {ui.modelRepo}
+        </a>
+      </div>
+
+      <ul data-scroller className="gallery mt-12" aria-label={ui.galleryLabel}>
+        {placementTest.shots.map((shot) => (
+          <li key={shot.src}>
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              sizes="(min-width: 1024px) 780px, 88vw"
+              className="h-full w-full object-cover object-top"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-16 grid gap-12 lg:grid-cols-2">
+        <div>
+          <h3 className="subtitle">{ui.contributionsTitle}</h3>
+          <ul className="mt-5 space-y-3">
+            {placementTest.contributions.map((item) => (
+              <li key={item} className="bullet">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="subtitle">{ui.gradingTitle}</h3>
+          <p className="mt-3 text-muted">{ui.gradingIntro}</p>
+          <ul className="mt-6 space-y-4">
+            {placementTest.criteria.map((criterion) => (
+              <li key={criterion.name}>
+                <p className="flex justify-between gap-4 text-sm">
+                  <span>{criterion.name}</span>
+                  <span className="tabular-nums text-muted">{criterion.weight}%</span>
+                </p>
+                <div aria-hidden="true" className="mt-1.5 h-1.5 rounded-full bg-white/8">
+                  <div className="h-full rounded-full bg-red" style={{ width: `${criterion.weight * 4}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted">
+            {ui.levelsLabel}: {placementTest.levels.join(", ")}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

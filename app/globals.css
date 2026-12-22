@@ -1,1 +1,313 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0a09;
+  --color-surface: #1c1917;
+  --color-paper: #f2f2f2;
+  --color-muted: #a8a29e;
+  --color-red: #e11d48;
+  --color-rose: #fb7185;
+  --color-wine: #4c0519;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    color: var(--color-paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .display {
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 62ch;
+    font-size: 1.125rem;
+    color: #d6d3d1;
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-small {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #be123c;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-rose);
+    background: rgb(225 29 72 / 0.14);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    cursor: pointer;
+  }
+
+  .menu-popover {
+    position: fixed;
+    inset: 4.75rem 0.75rem auto auto;
+    margin: 0;
+    width: min(16rem, calc(100vw - 1.5rem));
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 1.25rem;
+    background: rgb(28 25 23 / 0.97);
+    color: var(--color-paper);
+    padding: 0.5rem;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 60;
+    transform: translateY(-200%);
+    border-radius: 9999px;
+    background: var(--color-red);
+    padding: 0.5rem 1rem;
+    color: #fff;
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .bullet {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .bullet::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: var(--color-red);
+  }
+
+  /* Galería: scroll-snap en todos los navegadores; botones y marcadores donde existan. */
+  .gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(88%, 48rem);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .gallery > li {
+    scroll-snap-align: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: #fff;
+  }
+
+  .steps {
+    counter-reset: step;
+  }
+
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.75rem 3.25rem;
+  }
+
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.15rem;
+    left: 0;
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-red);
+    font-weight: 700;
+  }
+
+  .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.2rem;
+    bottom: 0.3rem;
+    left: 1.02rem;
+    width: 1px;
+    background: rgb(225 29 72 / 0.5);
+  }
+
+  .timeline > li {
+    position: relative;
+    padding: 0 0 1.5rem 1.75rem;
+  }
+
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: var(--color-red);
+    box-shadow: 0 0 0 4px rgb(225 29 72 / 0.2);
+  }
+
+  .timeline > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.45rem;
+    bottom: 0;
+    left: 0.34rem;
+    width: 1px;
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .skill-row {
+    display: grid;
+    gap: 0.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding-block: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .skill-row {
+      grid-template-columns: 12rem 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .diploma {
+    display: block;
+    align-self: start;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 2rem 4rem -2rem rgb(225 29 72 / 0.45);
+    transition: transform 0.3s;
+  }
+
+  .diploma:hover {
+    transform: translateY(-4px);
+  }
+
+  .diploma img {
+    height: auto;
+    width: 100%;
+  }
+
+  .contact-link {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.03);
+    padding: 1rem 1.25rem;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-rose);
+    background: rgb(225 29 72 / 0.1);
+  }
+}

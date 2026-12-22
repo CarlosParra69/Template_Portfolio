@@ -4,7 +4,7 @@
 export const profile = {
   name: "Carlos Parra",
   headline: "Desarrollador Full Stack · Programación agéntica y supervisión de agentes de IA",
-  location: "Bogotá, Colombia · Trabajo desde casa · Remoto o híbrido",
+  location: "Bogotá, Colombia. Trabajo desde casa, en remoto o híbrido.",
   email: "carlosalbertoparrabejarano@gmail.com",
   phone: "+57 311 238 9280",
   whatsappUrl: "https://wa.me/573112389280",
@@ -21,7 +21,7 @@ export const experience = {
   period: "Enero 2026 – actualidad",
   roles: [
     { title: "Asistente de Desarrollo de Software", period: "Julio 2026 – actualidad" },
-    { title: "Practicante de Tecnología · contrato de aprendizaje SENA", period: "Enero – julio 2026" },
+    { title: "Practicante de Tecnología, contrato de aprendizaje SENA", period: "Enero – julio 2026" },
   ],
   bullets: [
     "Coautor, junto con Nicolás, de la plataforma gratuita de exámenes de inglés y francés de Planeta Immiland Education: examen adaptativo, proctoring, certificados PDF verificables por QR y rutas personalizadas.",
@@ -185,12 +185,12 @@ export const languages = [
 
 export const education = {
   title: "Tecnólogo en Análisis y Desarrollo de Software",
-  school: "SENA · Servicio Nacional de Aprendizaje",
+  school: "Servicio Nacional de Aprendizaje, SENA",
   date: "14 de agosto de 2026",
 };
 
 export const sgdis = {
-  name: "SGDIS · Sistema de Gestión de Inventarios SENA",
+  name: "SGDIS, Sistema de Gestión de Inventarios SENA",
   summary:
     "Proyecto de grado para controlar los activos fijos del SENA, con web de escritorio y app móvil sobre Java 17, Spring Boot y PostgreSQL.",
   repoUrl: "https://github.com/Gabriel3555/SGDIS",
@@ -203,7 +203,7 @@ export const sgdis = {
 };
 
 export const ui: Record<string, string> = {
-  siteTitle: "Carlos Parra · Desarrollador Full Stack",
+  siteTitle: "Carlos Parra, desarrollador Full Stack",
   siteDescription:
     "Portafolio de Carlos Parra: desarrollo full stack, programación agéntica y supervisión de agentes de IA.",
   skipToContent: "Saltar al contenido",
@@ -221,7 +221,6 @@ export const ui: Record<string, string> = {
   linkedin: "LinkedIn",
   github: "GitHub",
   photoAlt: "Foto de Carlos Parra",
-  featuredEyebrow: "Proyecto destacado",
   liveDemo: "Ver en producción",
   modelRepo: "Código del modelo (versión inicial)",
   galleryLabel: "Capturas del Placement Test",
@@ -230,7 +229,7 @@ export const ui: Record<string, string> = {
   gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",
   levelsLabel: "Niveles",
   chartTitle: "Commits del proyecto",
-  chartNote: "Commits, no tamaño del aporte · sin merges ni generador de código",
+  chartNote: "Cuenta commits, no el tamaño del aporte. Excluye merges y el generador de código.",
   chartSelectorLabel: "Parte del proyecto",
   chartCarlos: "Carlos Parra",
   chartNicolas: "Nicolás",
