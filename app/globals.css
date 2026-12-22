@@ -375,6 +375,79 @@
     background: rgb(225 29 72 / 0.16);
   }
 
+  /* Cada barra mide su peso sobre el total: pista del mismo tono y punta redondeada. */
+  .meter-track {
+    margin-top: 0.375rem;
+    height: 0.5rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+    background: rgb(225 29 72 / 0.18);
+  }
+
+  .meter-track > div {
+    height: 100%;
+    border-radius: 0 0.25rem 0.25rem 0;
+    background: var(--color-red);
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: 0.25rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 9999px;
+    padding: 0.25rem;
+  }
+
+  .segmented button {
+    min-height: 2.25rem;
+    cursor: pointer;
+    border-radius: 9999px;
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .segmented button[aria-pressed="true"] {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .donut {
+    width: 12.5rem;
+    margin-inline: auto;
+  }
+
+  .donut circle {
+    transition:
+      stroke-dasharray 0.6s cubic-bezier(0.2, 0.7, 0.3, 1),
+      stroke-dashoffset 0.6s cubic-bezier(0.2, 0.7, 0.3, 1),
+      filter 0.2s;
+  }
+
+  .donut circle:hover {
+    filter: brightness(1.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .donut circle {
+      transition: none;
+    }
+  }
+
+  .donut-total {
+    fill: var(--color-paper);
+    font-size: 36px;
+    font-weight: 700;
+  }
+
+  .donut-caption {
+    fill: var(--color-muted);
+    font-size: 14px;
+  }
+
   .menu-popover {
     position: fixed;
     inset: 4.75rem 0.75rem auto auto;

@@ -1,3 +1,4 @@
+import { CommitDonut } from "@/components/charts/commit-donut";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { BrandIcon } from "@/components/ui/brand-icon";
@@ -52,13 +53,13 @@ export function FeaturedProject() {
           <p className="mt-3 text-muted">{ui.gradingIntro}</p>
           <ul className="mt-6 space-y-4">
             {placementTest.criteria.map((criterion) => (
-              <li key={criterion.name}>
+              <li key={criterion.name} className="meter">
                 <p className="flex justify-between gap-4 text-sm">
                   <span>{criterion.name}</span>
-                  <span className="tabular-nums text-muted">{criterion.weight}%</span>
+                  <span className="tabular-nums text-muted">{criterion.weight} %</span>
                 </p>
-                <div aria-hidden="true" className="mt-1.5 h-1.5 rounded-full bg-white/8">
-                  <div className="h-full rounded-full bg-red" style={{ width: `${criterion.weight * 4}%` }} />
+                <div aria-hidden="true" className="meter-track">
+                  <div style={{ width: `${criterion.weight}%` }} />
                 </div>
               </li>
             ))}
@@ -68,6 +69,8 @@ export function FeaturedProject() {
           </p>
         </div>
       </div>
+
+      <CommitDonut />
     </section>
   );
 }
