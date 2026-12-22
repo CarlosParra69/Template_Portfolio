@@ -1,5 +1,15 @@
+import { existsSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { placementTest, profile, sgdis } from "../lib/content";
+
+// Los nombres y cifras privados viven fuera de git, para que la propia prueba no los publique.
+const privateTerms = existsSync("docs/terminos-privados.txt")
+  ? readFileSync("docs/terminos-privados.txt", "utf8").split(/\r?\n/).filter(Boolean)
+  : [];
+const forbidden = new RegExp(
+  ["ingeniero", "busco trabajo", ...privateTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))].join("|"),
+  "i",
+);
 
 test("enlaces de contacto, CV, título y proyectos presentes", async ({ page }) => {
   await page.goto("/");
@@ -98,5 +108,5 @@ test("no publica términos ni nombres prohibidos", async ({ page }) => {
     );
     return `${clone.textContent} ${attributes.join(" ")} ${document.title}`;
   });
-  expect(text).not.toMatch(/ingeniero|busco trabajo|2\.?500|immiboard|delgado/i);
+  expect(text).not.toMatch(forbidden);
 });
