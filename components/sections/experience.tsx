@@ -1,11 +1,10 @@
+import { SectionTitle } from "@/components/ui/section-title";
 import { experience, ui } from "@/lib/content";
 
 export function Experience() {
   return (
     <section id="experiencia" aria-labelledby="titulo-experiencia" className="shell section">
-      <h2 id="titulo-experiencia" className="title">
-        {ui.experienceTitle}
-      </h2>
+      <SectionTitle id="titulo-experiencia" text={ui.experienceTitle} />
       <div className="mt-10 grid gap-10 lg:grid-cols-[4fr_7fr]">
         <div>
           <h3 className="display text-3xl font-bold">{experience.company}</h3>

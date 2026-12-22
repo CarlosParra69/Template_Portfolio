@@ -1,6 +1,6 @@
 import { techniqueTexts } from "@/lib/content";
 
-export type TechniqueId = "glass" | "liquid" | "terminal" | "cursor" | "donut";
+export type TechniqueId = "glass" | "liquid" | "terminal" | "cursor" | "scroll" | "titles" | "donut";
 export type Support = "sí" | "parcial" | "no";
 
 type Technique = { name: string; how: string; source: string; code: string; support: () => Support };
@@ -55,6 +55,28 @@ export const techniques: Record<TechniqueId, Technique> = {
       "          const pull = (distance: number) => Math.max(-6, Math.min(6, distance * 0.18));",
       "          target.style.translate = `${pull(pointer.x - goal.x)}px ${pull(pointer.y - goal.y)}px`;",
       "        }",
+    ),
+    support: () => (still() ? "no" : matches("(pointer: fine)") ? "sí" : "parcial"),
+  },
+  scroll: {
+    ...techniqueTexts.scroll,
+    source: "app/globals.css",
+    code: lines(
+      "      .title-scroll > span {",
+      "        animation: title-grow linear both;",
+      "        animation-timeline: view();",
+      "        animation-range: entry 0% cover 35%;",
+      "      }",
+    ),
+    support: () => (CSS.supports("animation-timeline", "view()") && !still() ? "sí" : "parcial"),
+  },
+  titles: {
+    ...techniqueTexts.titles,
+    source: "components/ui/name-title.tsx",
+    code: lines(
+      "        const near = Math.max(0, 1 - Math.hypot(x - box.x - box.width / 2, y - box.y - box.height / 2) / RADIUS);",
+      '        letter.style.fontVariationSettings = near ? `"wdth" ${Math.round(85 + 15 * near)}` : "";',
+      '        letter.style.fontWeight = near ? `${Math.round(750 - 450 * near)}` : "";',
     ),
     support: () => (still() ? "no" : matches("(pointer: fine)") ? "sí" : "parcial"),
   },

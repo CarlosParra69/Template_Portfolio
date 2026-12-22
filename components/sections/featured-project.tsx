@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/ui/section-title";
 import { CommitDonut } from "@/components/charts/commit-donut";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
@@ -7,9 +8,7 @@ import { placementTest, ui } from "@/lib/content";
 export function FeaturedProject() {
   return (
     <section id="placement-test" aria-labelledby="titulo-proyecto" className="shell section">
-      <h2 id="titulo-proyecto" className="title">
-        {placementTest.title}
-      </h2>
+      <SectionTitle id="titulo-proyecto" text={placementTest.title} />
       <p className="lead">{placementTest.summary}</p>
       <div className="mt-7 flex flex-wrap gap-3">
         <a href={placementTest.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">

@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/ui/section-title";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { HowItWorks } from "@/components/ui/how-it-works";
 import { agentRules, ui, verificationSteps } from "@/lib/content";
@@ -6,9 +7,7 @@ import { techniqueIds } from "@/lib/techniques";
 export function Agents() {
   return (
     <section id="agentes" aria-labelledby="titulo-agentes" className="shell section">
-      <h2 id="titulo-agentes" className="title">
-        {ui.agentsTitle}
-      </h2>
+      <SectionTitle id="titulo-agentes" text={ui.agentsTitle} />
       <p className="lead">{ui.agentsIntro}</p>
       <div className="mt-12 grid items-start gap-12 lg:grid-cols-[6fr_5fr]">
         <GlassPanel as="figure" aria-labelledby="archivo-reglas" className="rules-file">

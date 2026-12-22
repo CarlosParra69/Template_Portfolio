@@ -1,12 +1,11 @@
+import { SectionTitle } from "@/components/ui/section-title";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { languages, skillGroups, ui } from "@/lib/content";
 
 export function Skills() {
   return (
     <section id="habilidades" aria-labelledby="titulo-habilidades" className="shell section">
-      <h2 id="titulo-habilidades" className="title">
-        {ui.skillsTitle}
-      </h2>
+      <SectionTitle id="titulo-habilidades" text={ui.skillsTitle} />
       <div className="mt-10">
         {skillGroups.map((group) => (
           <div key={group.group} className="skill-row">

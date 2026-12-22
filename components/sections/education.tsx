@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/ui/section-title";
 import { FileText } from "lucide-react";
 import Image from "next/image";
 import { BrandIcon } from "@/components/ui/brand-icon";
@@ -6,9 +7,7 @@ import { education, profile, sgdis, ui } from "@/lib/content";
 export function Education() {
   return (
     <section id="formacion" aria-labelledby="titulo-formacion" className="shell section">
-      <h2 id="titulo-formacion" className="title">
-        {ui.educationTitle}
-      </h2>
+      <SectionTitle id="titulo-formacion" text={ui.educationTitle} />
       <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,19rem)_1fr]">
         <a href={profile.diplomaPath} target="_blank" rel="noreferrer" className="diploma">
           <Image src={profile.diplomaPreview} alt={ui.diplomaAlt} width={709} height={1100} sizes="304px" />

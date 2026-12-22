@@ -449,7 +449,7 @@
   }
 
   .rules-file {
-    overflow: hidden;
+    overflow: clip;
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
@@ -542,6 +542,79 @@
     padding: 0.875rem 1rem;
     font-size: 0.75rem;
     line-height: 1.7;
+  }
+
+  /* El h2 reserva el espacio con el estado final; solo anima el texto visible y nada se mueve. */
+  .title-scroll {
+    display: grid;
+  }
+
+  .title-scroll::before {
+    content: attr(data-text);
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .title-scroll > span {
+    grid-area: 1 / 1;
+  }
+
+  .name-letter {
+    transition:
+      font-weight 0.25s ease-out,
+      font-variation-settings 0.25s ease-out;
+  }
+
+  .commit-legend {
+    view-transition-name: commits;
+  }
+
+  /* Animaciones ligadas al desplazamiento; sin soporte o con movimiento reducido no hay ninguna. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .title-scroll > span {
+        animation: title-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+
+      .rules-file li {
+        animation: type-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 30%;
+      }
+
+      .timeline > li:not(:last-child)::after,
+      .steps > li:not(:last-child)::after {
+        transform-origin: top;
+        animation: draw-line linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+
+  @keyframes title-grow {
+    from {
+      font-weight: 200;
+      font-variation-settings: "wdth" 75;
+    }
+  }
+
+  @keyframes type-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes draw-line {
+    from {
+      scale: 1 0;
+    }
   }
 
   .menu-popover {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { HowItWorks } from "@/components/ui/how-it-works";
 import { share } from "@/lib/commits";
@@ -23,6 +24,11 @@ export function CommitDonut() {
   const part = commitStats.find((item) => item.id === id)!;
   const total = part.carlos + part.nicolas;
   const percents = share(part.carlos, part.nicolas);
+  const select = (next: typeof id) => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("startViewTransition" in document)) return setId(next);
+    document.startViewTransition(() => flushSync(() => setId(next)));
+  };
   let start = 0;
   const rows = authors.map((author, index) => {
     const value = part[author.key];
@@ -40,7 +46,7 @@ export function CommitDonut() {
         </h3>
         <div role="group" aria-label={ui.chartSelectorLabel} className="segmented">
           {commitStats.map((item) => (
-            <button key={item.id} type="button" aria-pressed={item.id === id} onClick={() => setId(item.id)}>
+            <button key={item.id} type="button" aria-pressed={item.id === id} onClick={() => select(item.id)}>
               {item.label}
             </button>
           ))}
@@ -74,7 +80,7 @@ export function CommitDonut() {
         </svg>
 
         <div>
-          <ul className="space-y-4">
+          <ul className="commit-legend space-y-4">
             {rows.map((row) => (
               <li key={row.key} className="flex items-baseline gap-3 border-b border-white/10 pb-3">
                 <span aria-hidden="true" className={cx("size-3 shrink-0 self-center rounded-full", row.dot)} />

@@ -1,3 +1,4 @@
+import { NameTitle } from "@/components/ui/name-title";
 import { Download, Mail } from "lucide-react";
 import Image from "next/image";
 import { Terminal } from "@/components/terminal/terminal";
@@ -21,7 +22,7 @@ export function Hero() {
             className="size-full translate-y-[5%] scale-125 object-cover"
           />
         </div>
-        <h1 className="display mt-6 text-[clamp(3.25rem,13vw,7.5rem)] leading-[0.88]">{profile.name}</h1>
+        <NameTitle text={profile.name} className="display mt-6 text-[clamp(3.25rem,13vw,7.5rem)] leading-[0.88]" />
         <p className="mt-5 max-w-xl text-lg leading-snug text-balance md:text-2xl">{profile.headline}</p>
         <p className="mt-3 max-w-md text-muted">{profile.location}</p>
         <div className="mt-7 flex flex-wrap gap-3">

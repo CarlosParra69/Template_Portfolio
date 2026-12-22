@@ -301,6 +301,14 @@ export const techniqueTexts = {
     name: "Cursor magnético",
     how: "Una lente sigue al cursor, toma la forma de botones y enlaces y atrae unos píxeles a los más pequeños. En pantallas táctiles se cambia por una onda donde tocas.",
   },
+  scroll: {
+    name: "Animaciones al desplazarse",
+    how: "CSS puro: animation-timeline: view() avanza cada entrada según cuánto se ve, sin escuchar el scroll en JavaScript. Donde no hay soporte, el contenido aparece tal cual.",
+  },
+  titles: {
+    name: "Títulos variables",
+    how: "Una sola fuente variable: los títulos ganan grosor y ancho al entrar en pantalla y, en el nombre, cada letra reacciona a la cercanía del cursor.",
+  },
   donut: {
     name: "Gráfica de commits",
     how: "Dos círculos SVG con el trazo cortado a la medida de cada autor. Los porcentajes usan el método del resto mayor para sumar 100.",
