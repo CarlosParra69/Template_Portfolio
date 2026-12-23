@@ -31,3 +31,7 @@ next-env.d.ts
 /.superpowers/
 /test-results/
 /playwright-report/
+
+# Grabaciones del examen: muestran cara, correo y preguntas reales. No publicar.
+*.mkv
+*.mp4

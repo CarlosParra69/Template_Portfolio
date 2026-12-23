@@ -1,17 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useEffectsPaused } from "@/components/effects/use-effects-paused";
 import { useMediaQuery } from "@/components/effects/use-media-query";
 
 const MAGNETIC = "a[href], button, [data-magnetic]";
 const SIZE = 28;
 
-/** Lente para mouse y onda para táctil; con los efectos pausados no hay ninguna. */
+/** Lente para mouse y onda para táctil. */
 export function CursorLens() {
   const fine = useMediaQuery("(pointer: fine)");
-  const paused = useEffectsPaused();
-  if (paused) return null;
   return fine ? <Lens /> : <Ripples />;
 }
 

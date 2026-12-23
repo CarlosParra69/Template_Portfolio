@@ -1,7 +1,6 @@
 import { techniqueTexts } from "@/lib/content";
-import { effectsPaused } from "@/lib/effects";
 
-export type TechniqueId = "terminal" | "donut";
+export type TechniqueId = "demo" | "terminal" | "donut";
 export type Support = "sí" | "parcial" | "no";
 
 type Technique = { name: string; how: string; source: string; code: string; support: () => Support };
@@ -10,6 +9,15 @@ const lines = (...code: string[]) => code.join("\n");
 
 /** Ficha de cada efecto. `code` es copia literal de `source` y una prueba lo verifica. */
 export const techniques: Record<TechniqueId, Technique> = {
+  demo: {
+    ...techniqueTexts.demo,
+    source: "components/demo/placement-demo.tsx",
+    code: lines(
+      "    const timer = setTimeout(() => go((step + 1) % demo.scenes.length), scene.ms);",
+      "    return () => clearTimeout(timer);",
+    ),
+    support: () => (CSS.supports("width", "1cqw") ? "sí" : "parcial"),
+  },
   terminal: {
     ...techniqueTexts.terminal,
     source: "lib/terminal.ts",
@@ -28,7 +36,7 @@ export const techniques: Record<TechniqueId, Technique> = {
       "              strokeDashoffset={-(row.start + GAP / 2)}",
       '              transform="rotate(-90 100 100)"',
     ),
-    support: () => (effectsPaused() ? "parcial" : "sí"),
+    support: () => ("startViewTransition" in document ? "sí" : "parcial"),
   },
 };
 

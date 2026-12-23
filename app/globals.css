@@ -21,7 +21,7 @@
     scroll-padding-top: 5.5rem;
   }
 
-  html:not([data-effects="off"]) {
+  html {
     scroll-behavior: smooth;
   }
 
@@ -185,17 +185,6 @@
     backdrop-filter: url(#liquid-glass) blur(var(--glass-refraction-blur)) saturate(1.8);
   }
 
-  /* Efectos pausados: vidrio sólido. */
-  html[data-effects="off"] .glass {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--color-surface);
-  }
-
-  html[data-effects="off"] .glass::before {
-    display: none;
-  }
-
   /* Fondo líquido: el degradado queda siempre detrás del canvas como respaldo. */
   .liquid {
     position: fixed;
@@ -326,10 +315,6 @@
     }
   }
 
-  html[data-effects="off"] .terminal-line {
-    animation: none;
-  }
-
   .terminal-form {
     display: flex;
     align-items: center;
@@ -423,10 +408,6 @@
     filter: brightness(1.2);
   }
 
-  html[data-effects="off"] .donut circle {
-    transition: none;
-  }
-
   .donut-total {
     fill: var(--color-paper);
     font-size: 36px;
@@ -518,10 +499,6 @@
     }
   }
 
-  html[data-effects="off"] .technique-dialog[open] {
-    animation: none;
-  }
-
   .code-block {
     margin-top: 0.5rem;
     overflow-x: auto;
@@ -557,22 +534,22 @@
     view-transition-name: commits;
   }
 
-  /* Animaciones ligadas al desplazamiento; sin soporte o con los efectos pausados no hay ninguna. */
+  /* Animaciones ligadas al desplazamiento; sin soporte no hay ninguna. */
   @supports (animation-timeline: view()) {
-    html:not([data-effects="off"]) .title-scroll > span {
+    .title-scroll > span {
       animation: title-grow linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }
 
-    html:not([data-effects="off"]) .rules-file li {
+    .rules-file li {
       animation: type-in linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 30%;
     }
 
-    html:not([data-effects="off"]) .timeline > li:not(:last-child)::after,
-    html:not([data-effects="off"]) .steps > li:not(:last-child)::after {
+    .timeline > li:not(:last-child)::after,
+    .steps > li:not(:last-child)::after {
       transform-origin: top;
       animation: draw-line linear both;
       animation-timeline: view();
@@ -643,35 +620,6 @@
     height: 0.55rem;
     border-radius: 9999px;
     background: var(--color-red);
-  }
-
-  /* Galería: scroll-snap en todos los navegadores; flechas y puntos en gallery-controls.tsx. */
-  .gallery-frame {
-    position: relative;
-  }
-
-  .gallery {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(88%, 48rem);
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-  }
-
-  .gallery > li {
-    scroll-snap-align: center;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 1.25rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    background: #fff;
-  }
-
-  html:not([data-effects="off"]) .gallery {
-    scroll-behavior: smooth;
   }
 
   .steps {

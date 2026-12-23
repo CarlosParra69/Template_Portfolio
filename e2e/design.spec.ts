@@ -1,6 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { placementTest } from "../lib/content";
-import { pauseEffects } from "./helpers";
 
 const backdrop = (page: Page) =>
   page
@@ -23,23 +21,6 @@ test("sin userAgentData usa el respaldo esmerilado", async ({ page }) => {
   const value = await backdrop(page);
   expect(value).toContain("blur(");
   expect(value).not.toContain("url(");
-});
-
-test("con los efectos pausados el vidrio es sólido", async ({ page }) => {
-  await pauseEffects(page);
-  await page.goto("/");
-  const style = await page
-    .locator(".glass")
-    .first()
-    .evaluate((el) => {
-      const { backdropFilter, backgroundColor, backgroundImage } = getComputedStyle(el);
-      return { backdropFilter, backgroundColor, backgroundImage };
-    });
-  expect(style).toEqual({
-    backdropFilter: "none",
-    backgroundColor: "rgb(28, 25, 23)",
-    backgroundImage: "none",
-  });
 });
 
 test("usa las tipografías del diseño", async ({ page }) => {
@@ -79,8 +60,8 @@ for (const width of [360, 390]) {
 }
 
 test("al retroceder con el teclado, el foco no queda bajo el encabezado", async ({ page }) => {
-  await pauseEffects(page); // desplazamiento instantáneo
   await page.goto("/");
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important }" }); // desplazamiento instantáneo
   await page.locator("#contacto a").last().focus();
   const covered: string[] = [];
   for (let i = 0; i < 16; i++) {
@@ -93,26 +74,4 @@ test("al retroceder con el teclado, el foco no queda bajo el encabezado", async 
     if (name) covered.push(name);
   }
   expect(covered).toEqual([]);
-});
-
-test("con mouse, la galería avanza con una flecha y muestra un punto por captura", async ({ page }) => {
-  await page.goto("/");
-  const gallery = page.locator(".gallery");
-  await gallery.scrollIntoViewIfNeeded();
-  // Las flechas y los puntos son pseudoelementos: se buscan en el árbol de accesibilidad de Chrome.
-  const session = await page.context().newCDPSession(page);
-  const { nodes } = await session.send("Accessibility.getFullAXTree");
-  const named = (name: string) => nodes.find((node) => node.name?.value === name && !node.ignored);
-  const next = named("Captura siguiente");
-  expect(next?.role?.value).toBe("button");
-  // Chrome expone cada punto como un enlace con el nombre de su captura.
-  for (const shot of placementTest.shots) {
-    const dot = nodes.find((node) => node.role?.value === "link" && node.name?.value === shot.alt);
-    expect(dot, shot.alt).toBeDefined();
-  }
-
-  const { model } = await session.send("DOM.getBoxModel", { backendNodeId: next!.backendDOMNodeId! });
-  const [left, top, , , right, bottom] = model.content;
-  await page.mouse.click((left + right) / 2, (top + bottom) / 2);
-  await expect.poll(() => gallery.evaluate((el) => el.scrollLeft)).toBeGreaterThan(200);
 });

@@ -1,8 +1,7 @@
 import { SectionTitle } from "@/components/ui/section-title";
 import { CommitDonut } from "@/components/charts/commit-donut";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
-import { GalleryControls } from "@/components/sections/gallery-controls";
+import { PlacementDemo } from "@/components/demo/placement-demo";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { placementTest, ui } from "@/lib/content";
 
@@ -22,30 +21,7 @@ export function FeaturedProject() {
         </a>
       </div>
 
-      {/* El marco posiciona las flechas, que el navegador genera junto a la lista. */}
-      <div className="gallery-frame mt-12">
-        <GalleryControls />
-        <ul
-          data-scroller
-          data-prev={ui.galleryPrev}
-          data-next={ui.galleryNext}
-          className="gallery"
-          aria-label={ui.galleryLabel}
-        >
-          {placementTest.shots.map((shot) => (
-            <li key={shot.src} data-label={shot.alt}>
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={shot.width}
-                height={shot.height}
-                sizes="(min-width: 1024px) 780px, 88vw"
-                className="h-full w-full object-cover object-top"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <PlacementDemo />
 
       <div className="mt-16 grid gap-12 lg:grid-cols-2">
         <div>

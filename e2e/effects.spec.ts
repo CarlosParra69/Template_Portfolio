@@ -1,8 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
-import { pauseEffects, systemReduces } from "./helpers";
 
 const liquid = (page: Page) => page.locator("[data-liquid]");
 const lens = (page: Page) => page.getByTestId("cursor-lens");
+
+/** Simula un sistema que pide reducir movimiento y transparencia, como Windows con los efectos apagados. */
+async function systemReduces(page: Page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setEmulatedMedia", {
+    features: [
+      { name: "prefers-reduced-motion", value: "reduce" },
+      { name: "prefers-reduced-transparency", value: "reduce" },
+    ],
+  });
+}
 
 test("el fondo líquido arranca con WebGL", async ({ page }) => {
   await page.goto("/");
@@ -49,22 +59,9 @@ test("los efectos corren aunque el sistema pida reducirlos", async ({ page }) =>
   expect((await page.screenshot()).equals(before)).toBe(false);
 });
 
-test("Pausar efectos detiene todo, se recuerda al recargar y se puede volver atrás", async ({ page }) => {
+test("no hay botón para apagar los efectos", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Pausar efectos" }).click();
-  const paused = async () => {
-    await expect(liquid(page)).toHaveAttribute("data-liquid", "static");
-    await page.mouse.move(600, 400);
-    await expect(lens(page)).toHaveCount(0);
-    await expect(page.locator("header .glass").first()).toHaveCSS("backdrop-filter", "none");
-  };
-  await paused();
-  await page.reload();
-  await paused();
-  await page.getByRole("button", { name: "Activar efectos" }).click();
-  await expect(liquid(page)).toHaveAttribute("data-liquid", "on");
-  await page.mouse.move(500, 300);
-  await expect(lens(page)).toBeAttached();
+  await expect(page.getByRole("button", { name: /efectos/i })).toHaveCount(0);
 });
 
 test("la lente se pega a los botones", async ({ page }) => {
@@ -99,15 +96,6 @@ test.describe("en pantalla táctil", () => {
   });
 });
 
-test("con los efectos pausados cada sección está completa al llegar", async ({ page }) => {
-  await pauseEffects(page);
-  await page.goto("/");
-  for (const section of await page.locator("main section[id]").all()) {
-    await section.scrollIntoViewIfNeeded();
-    expect(await section.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
-  }
-});
-
 // Peso del texto visible de un título; el h2 conserva el estado final para reservar el espacio.
 const titleWeight = (page: Page) =>
   page.locator("#titulo-habilidades > span").evaluate((el) => Number(getComputedStyle(el).fontWeight));
@@ -122,13 +110,6 @@ test("los títulos ganan peso al entrar en pantalla", async ({ page }) => {
   await expect.poll(() => titleWeight(page)).toBeLessThan(500);
   await page.locator("#titulo-habilidades").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect.poll(() => titleWeight(page)).toBeGreaterThanOrEqual(700);
-});
-
-test("con los efectos pausados el título no cambia de peso", async ({ page }) => {
-  await pauseEffects(page);
-  await page.goto("/");
-  await peek(page);
-  expect(await titleWeight(page)).toBe(720);
 });
 
 test("las letras del nombre reaccionan al cursor", async ({ page }) => {

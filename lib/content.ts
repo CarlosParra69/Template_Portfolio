@@ -50,32 +50,6 @@ export const placementTest = {
     "Reconocimiento de voz y compatibilidad con Safari.",
     "Modelo de IA en Python que califica las respuestas abiertas.",
   ],
-  shots: [
-    {
-      src: "/placement-test/landing.png",
-      alt: "Inicio del Placement Test: lo que recibe cada persona, con un gráfico de radar de ejemplo",
-      width: 1446,
-      height: 918,
-    },
-    {
-      src: "/placement-test/exam-page.png",
-      alt: "Examen en curso: temporizador, cámara y micrófono activos, pregunta con imagen y hoja de respuestas",
-      width: 1115,
-      height: 905,
-    },
-    {
-      src: "/placement-test/results.png",
-      alt: "Resultados: nivel B1+ y botón para descargar el certificado en PDF",
-      width: 1408,
-      height: 911,
-    },
-    {
-      src: "/placement-test/results-radar.png",
-      alt: "Perfil por competencias en un gráfico de radar con cinco destrezas",
-      width: 1492,
-      height: 915,
-    },
-  ],
   criteria: [
     { name: "Realización de la tarea", weight: 25 },
     { name: "Coherencia y cohesión", weight: 20 },
@@ -84,6 +58,131 @@ export const placementTest = {
     { name: "Morfosintaxis", weight: 20 },
   ],
   levels: ["A1", "A1+", "A2", "A2+", "B1", "B1+", "B2", "B2+"],
+};
+
+export type DemoScene =
+  | "requirements"
+  | "identity"
+  | "checks"
+  | "fill"
+  | "listening"
+  | "speaking"
+  | "grading"
+  | "level"
+  | "profile"
+  | "path";
+
+/** Guion de la demo animada del Placement Test. Preguntas y resultados inventados: no son del examen real. */
+export const demo = {
+  label: "Demo animada del Placement Test",
+  description:
+    "La demo recorre los requisitos, la selfie, la verificación de micrófono, pantalla y mirada, tres preguntas, la calificación con IA, el nivel certificado, el perfil por competencias y la ruta de aprendizaje.",
+  note: "Recreación animada del flujo real. Las preguntas y los resultados son de ejemplo.",
+  address: "app.planetaimmilandeducation.com",
+  product: "Planeta Immiland Education",
+  app: "Placement Test",
+  student: "Estudiante de ejemplo",
+  tabsLabel: "Parte de la demo",
+  tabs: { exam: "Examen", results: "Resultados" },
+  scenes: [
+    { id: "requirements", tab: "exam", title: "Requisitos", ms: 4200 },
+    { id: "identity", tab: "exam", title: "Selfie en vivo", ms: 4200 },
+    { id: "checks", tab: "exam", title: "Verificación técnica", ms: 7000 },
+    { id: "fill", tab: "exam", title: "Uso del idioma", ms: 4800 },
+    { id: "listening", tab: "exam", title: "Comprensión oral", ms: 4800 },
+    { id: "speaking", tab: "exam", title: "Expresión oral", ms: 6200 },
+    { id: "grading", tab: "results", title: "Calificación con IA", ms: 4400 },
+    { id: "level", tab: "results", title: "Nivel certificado", ms: 4800 },
+    { id: "profile", tab: "results", title: "Perfil por competencias", ms: 4800 },
+    { id: "path", tab: "results", title: "Ruta de aprendizaje", ms: 5600 },
+  ] as { id: DemoScene; tab: "exam" | "results"; title: string; ms: number }[],
+  requirements: {
+    title: "Requisitos antes de comenzar",
+    items: [
+      "Examen cronometrado de unos 45 minutos.",
+      "Micrófono y audífonos para escuchar y hablar.",
+      "Cámara web para verificar identidad e integridad.",
+      "Foto en vivo antes de empezar.",
+    ],
+    action: "Continuar",
+  },
+  identity: { title: "Selfie en vivo", hint: "Toma una foto clara de tu rostro.", action: "Capturar", done: "Selfie capturada" },
+  checks: {
+    title: "Verificación previa del examen",
+    steps: ["Micrófono", "Pantalla", "Calibración", "Listo"],
+    phrasePrompt: "Di esta frase",
+    phrase: "Hello, I'm ready",
+    screen: "Pantalla completa compartida",
+    calibration: "Calibración de la mirada: mira cada esquina.",
+  },
+  exam: {
+    live: "Examen en curso",
+    question: "Pregunta",
+    of: "de",
+    total: 30,
+    chips: ["Cámara", "Micro", "En línea"],
+    sheet: "Hoja de respuestas",
+    next: "Siguiente",
+  },
+  fill: {
+    kind: "Rellenar espacios",
+    prompt: "Choose the best option to fill in the blank.",
+    before: "She",
+    after: "in Toronto since 2021.",
+    options: ["lives", "lived", "has lived", "is living"],
+    answer: 2,
+  },
+  listening: {
+    kind: "Comprensión oral",
+    plays: "Reproducciones restantes: 1 de 2",
+    question: "What time does the class start?",
+    options: ["8:00", "9:30", "10:15", "11:00"],
+    answer: 1,
+  },
+  speaking: {
+    kind: "Expresión oral",
+    question: "Tell us about your last weekend.",
+    recording: "Grabando",
+    transcript: "Last Saturday I visited my family and we cooked lunch together.",
+  },
+  grading: { title: "La IA califica las respuestas abiertas", scores: [82, 74, 70, 77, 71], result: "Nivel estimado B1+" },
+  level: {
+    steps: ["Consentimiento", "Identidad", "Examen", "Resultados"],
+    title: "Tu nivel certificado",
+    value: "B1+",
+    band: "Intermediate",
+    scoreLabel: "Puntaje PIE",
+    score: 74,
+    action: "Descargar certificado PDF",
+  },
+  profile: {
+    title: "Perfil por competencias",
+    weakest: "Área a reforzar",
+    skills: [
+      { name: "Uso del idioma", score: 68 },
+      { name: "Comprensión oral", score: 82 },
+      { name: "Comprensión escrita", score: 90 },
+      { name: "Expresión escrita", score: 57 },
+      { name: "Expresión oral", score: 73 },
+    ],
+  },
+  path: {
+    title: "Equivalencia de marcos",
+    rows: ["Puntaje PIE", "CEFR", "CLB"],
+    bands: [
+      { range: "0–30", cefr: "A1/A2", clb: "1–2" },
+      { range: "31–50", cefr: "A2+", clb: "3–4" },
+      { range: "51–70", cefr: "B1", clb: "5–6" },
+      { range: "71–85", cefr: "B1+", clb: "7–8" },
+      { range: "86–95", cefr: "B2", clb: "9–10" },
+      { range: "96–100", cefr: "B2+", clb: "11–12" },
+    ],
+    current: 3,
+    routeTitle: "Tu ruta de aprendizaje",
+    courses: ["Intermedio B1+", "Intermedio e intermedio alto", "Intermedio a avanzado"],
+    action: "Ver programa",
+    certificate: "Certificado verificable por QR",
+  },
 };
 
 export const commitStats: { id: "frontend" | "backend"; label: string; carlos: number; nicolas: number }[] = [
@@ -224,9 +323,6 @@ export const ui: Record<string, string> = {
   photoAlt: "Foto de Carlos Parra",
   liveDemo: "Ver en producción",
   modelRepo: "Código del modelo (versión inicial)",
-  galleryLabel: "Capturas del Placement Test",
-  galleryPrev: "Captura anterior",
-  galleryNext: "Captura siguiente",
   contributionsTitle: "Lo que construí",
   gradingTitle: "Cómo califica la IA",
   gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",
@@ -257,8 +353,6 @@ export const ui: Record<string, string> = {
   contactIntro: "Colaboro en proyectos de desarrollo full stack y agentes de IA.",
   howItWorks: "¿Cómo está hecho?",
   close: "Cerrar",
-  effectsPause: "Pausar efectos",
-  effectsResume: "Activar efectos",
   techniqueCode: "Código de este sitio",
   techniqueSupport: "En tu navegador",
   supportYes: "Funciona completo",
@@ -287,9 +381,13 @@ export const ui: Record<string, string> = {
 };
 
 export const techniqueTexts = {
+  demo: {
+    name: "Demo del Placement Test",
+    how: "No es un video: es HTML y CSS. Cada escena es un componente cuyas animaciones arrancan al montarse, y un temporizador solo cambia de escena. Las preguntas y los resultados son de ejemplo.",
+  },
   terminal: {
     name: "Terminal interactiva",
-    how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami y, con los efectos pausados, responde de inmediato.",
+    how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami letra por letra.",
   },
   donut: {
     name: "Gráfica de commits",

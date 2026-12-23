@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { useEffectsPaused } from "@/components/effects/use-effects-paused";
 
 // Distancia, en px, hasta la que el cursor afecta una letra.
 const RADIUS = 160;
@@ -9,10 +8,9 @@ const RADIUS = 160;
 /** El nombre letra por letra: la que está cerca del cursor se adelgaza y se ensancha. */
 export function NameTitle({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const paused = useEffectsPaused();
 
   useEffect(() => {
-    if (paused || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     const letters = [...ref.current!.querySelectorAll<HTMLElement>("[data-letter]")];
     let frame = 0;
     let x = 0;
@@ -37,9 +35,8 @@ export function NameTitle({ text, className }: { text: string; className?: strin
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
-      for (const letter of letters) letter.style.fontVariationSettings = letter.style.fontWeight = "";
     };
-  }, [paused]);
+  }, []);
 
   return (
     <h1 ref={ref} aria-label={text} className={className}>

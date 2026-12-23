@@ -40,10 +40,10 @@ test("el pie firma solo con el nombre y el año", async ({ page }) => {
   await expect(page.locator("footer")).toHaveText(`${profile.name}, 2026.`);
 });
 
-test("la foto, las capturas y el título cargan", async ({ page }) => {
+test("la foto y el título cargan", async ({ page }) => {
   await page.goto("/");
   const images = page.locator("main img");
-  expect(await images.count()).toBeGreaterThanOrEqual(6);
+  expect(await images.count()).toBeGreaterThanOrEqual(2);
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
     await expect

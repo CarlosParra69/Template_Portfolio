@@ -26,16 +26,20 @@ Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `w
 - Solo en lo que flota: encabezado, terminal, archivo de reglas, gráfica y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
 - Receta: tinte translúcido, `blur` 18px y `saturate` 1.7, brillo `::before` en `--gx`/`--gy` que sigue al cursor.
 - En Chromium se suma la refracción `url(#liquid-glass)` de `components/effects/glass-filter.tsx`, activada antes de pintar con `data-refraction`.
-- Con los efectos pausados (`data-effects="off"`) el panel es sólido.
 - No pongas `overflow: hidden` en un panel con animaciones `view()`: usa `overflow: clip`.
 
 ## Movimiento
 
 - El movimiento responde a la persona (cursor, toque, clic, desplazamiento). Nada de fundidos genéricos por sección.
-- Los efectos están activos para todos, también si el sistema pide reducirlos (decisión de Carlos). No uses `prefers-reduced-motion` ni `prefers-reduced-transparency`: usa `lib/effects.ts` en JavaScript y `html:not([data-effects="off"])` en CSS.
-- El botón del encabezado (`components/layout/effects-toggle.tsx`) pausa todo y se recuerda: líquido fijo, vidrio sólido, sin lente ni onda, terminal inmediata. Todo efecto nuevo debe obedecerlo.
+- Las animaciones son obligatorias (decisión de Carlos): corren aunque el sistema pida reducirlas y no hay botón de pausa. No uses `prefers-reduced-motion` ni `prefers-reduced-transparency`.
 - Las animaciones de desplazamiento van en CSS, dentro de `@supports (animation-timeline: view())`.
 - El contenido se lee sin JavaScript y sin animaciones.
+
+## Demo del Placement Test
+
+- Es una recreación en HTML y CSS (`components/demo/`), no capturas ni video. El guion está en `demo`, en `lib/content.ts`.
+- Cada escena arranca sus animaciones al montarse; `placement-demo.tsx` solo cambia de escena.
+- Preguntas y resultados son inventados y la nota visible lo dice. Nunca copies preguntas reales, precios, códigos de descuento, caras ni correos. Las grabaciones `.mkv` no se publican.
 
 ## Ficha «¿Cómo está hecho?»
 

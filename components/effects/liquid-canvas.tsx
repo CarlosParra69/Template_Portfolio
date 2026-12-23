@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fragmentShader, vertexShader } from "@/components/effects/liquid-shader";
-import { effectsPaused, onEffectsChange } from "@/lib/effects";
 
-type Mode = "off" | "static" | "on";
+type Mode = "off" | "on";
 
 const FRAME_MS = 1000 / 30;
 const MAX_RIPPLES = 4;
-const STILL_SECONDS = 12;
 
 function createProgram(gl: WebGL2RenderingContext) {
   const program = gl.createProgram();
@@ -82,11 +80,6 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   const play = () => {
     cancelAnimationFrame(frame);
     if (gl.isContextLost()) return;
-    if (effectsPaused()) {
-      setMode("static");
-      draw(STILL_SECONDS);
-      return;
-    }
     setMode("on");
     if (!document.hidden) frame = requestAnimationFrame(loop);
   };
@@ -97,10 +90,6 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     canvas.width = Math.max(1, Math.round(wrapper.clientWidth * scale));
     canvas.height = Math.max(1, Math.round(wrapper.clientHeight * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
-    if (effectsPaused()) draw(STILL_SECONDS);
-  };
-  const onScroll = () => {
-    if (effectsPaused() && !gl.isContextLost()) draw(STILL_SECONDS);
   };
 
   const onMove = (event: PointerEvent) => {
@@ -123,9 +112,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   play();
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onDown, { passive: true });
-  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", play);
-  const unsubscribe = onEffectsChange(play);
   canvas.addEventListener("webglcontextlost", onLost);
 
   return () => {
@@ -133,9 +120,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     observer.disconnect();
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerdown", onDown);
-    window.removeEventListener("scroll", onScroll);
     document.removeEventListener("visibilitychange", play);
-    unsubscribe();
     canvas.removeEventListener("webglcontextlost", onLost);
   };
 }

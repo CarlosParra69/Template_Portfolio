@@ -1,6 +1,6 @@
 # Portafolio de Carlos Parra
 
-Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético y fichas «¿Cómo está hecho?» en la terminal y la gráfica.
+Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético, una demo animada del Placement Test y fichas «¿Cómo está hecho?».
 
 ## Correrlo
 
@@ -28,7 +28,7 @@ pnpm test:e2e
 
 - Textos y datos: `lib/content.ts`.
 - CV: reemplaza `public/pdfs/cv_carlos_parra.pdf`.
-- Foto y capturas: `public/avatar/` y `public/placement-test/`.
+- Foto: `public/avatar/`. Demo del Placement Test: `demo` en `lib/content.ts` y `components/demo/`.
 - Diseño y efectos: la skill `.claude/skills/portfolio-design/`.
 
 ## Publicar en Vercel
@@ -39,4 +39,4 @@ pnpm test:e2e
 
 ## Efectos
 
-Están activos para todos, aunque el sistema pida reducir el movimiento o la transparencia. El botón de pausa del encabezado los apaga (paneles sólidos y nada se mueve solo) y la elección se recuerda en ese navegador.
+Las animaciones corren siempre, aunque el sistema pida reducirlas, y no hay botón para pausarlas.
