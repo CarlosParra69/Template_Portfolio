@@ -39,7 +39,6 @@ export const placementTest = {
   summary:
     "Examen gratuito, en producción, para Planeta Immiland Education. Al terminar, cada persona recibe su nivel en CEFR y CLB, un certificado PDF verificable por QR y una ruta de aprendizaje.",
   liveUrl: "https://app.planetaimmilandeducation.com",
-  modelRepoUrl: "https://github.com/CarlosParra26/pie-ai-prediction-model",
   contributions: [
     "Motor adaptativo que ajusta las preguntas al nivel de quien responde.",
     "Proctoring: cámara, micrófono, pantalla compartida e infracciones.",
@@ -322,7 +321,6 @@ export const ui: Record<string, string> = {
   github: "GitHub",
   photoAlt: "Foto de Carlos Parra",
   liveDemo: "Ver en producción",
-  modelRepo: "Código del modelo (versión inicial)",
   contributionsTitle: "Lo que construí",
   gradingTitle: "Cómo califica la IA",
   gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",

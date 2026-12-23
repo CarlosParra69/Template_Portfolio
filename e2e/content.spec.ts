@@ -21,12 +21,16 @@ test("enlaces de contacto, CV, título y proyectos presentes", async ({ page }) 
     profile.cvPath,
     profile.diplomaPath,
     placementTest.liveUrl,
-    placementTest.modelRepoUrl,
     sgdis.repoUrl,
   ];
   for (const href of hrefs) {
     await expect(page.locator(`a[href="${href}"]`).first(), href).toBeAttached();
   }
+});
+
+test("no enlaza el código del modelo de IA", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href*="ai-prediction-model"]')).toHaveCount(0);
 });
 
 test("el CV y el título responden 200", async ({ request }) => {

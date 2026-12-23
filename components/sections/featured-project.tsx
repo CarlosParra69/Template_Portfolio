@@ -2,7 +2,6 @@ import { SectionTitle } from "@/components/ui/section-title";
 import { CommitDonut } from "@/components/charts/commit-donut";
 import { ExternalLink } from "lucide-react";
 import { PlacementDemo } from "@/components/demo/placement-demo";
-import { BrandIcon } from "@/components/ui/brand-icon";
 import { placementTest, ui } from "@/lib/content";
 
 export function FeaturedProject() {
@@ -14,10 +13,6 @@ export function FeaturedProject() {
         <a href={placementTest.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
           {ui.liveDemo}
           <ExternalLink aria-hidden="true" className="size-4" />
-        </a>
-        <a href={placementTest.modelRepoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
-          <BrandIcon slug="github" className="size-4" />
-          {ui.modelRepo}
         </a>
       </div>
 
