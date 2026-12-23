@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { profile, ui } from "@/lib/content";
 
@@ -20,10 +21,10 @@ export function SiteHeader() {
           {profile.name}
         </a>
         <nav aria-label={ui.navLabel} className="hidden lg:block">
-          <ul className="flex gap-1 text-sm text-stone-300">
+          <ul className="flex gap-1 text-sm text-paper/80">
             {navigation.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-paper">
+                <a href={item.href} className="rounded-full px-3 py-2 hover:bg-paper/10 hover:text-paper">
                   {item.label}
                 </a>
               </li>
@@ -35,6 +36,7 @@ export function SiteHeader() {
             <Download aria-hidden="true" className="size-4" />
             {ui.downloadCv}
           </a>
+          <ThemeToggle />
           <MobileMenu items={navigation} label={ui.menu} />
         </div>
       </GlassPanel>

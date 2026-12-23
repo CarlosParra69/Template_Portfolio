@@ -315,6 +315,7 @@ export const ui: Record<string, string> = {
   linkedin: "LinkedIn",
   github: "GitHub",
   photoAlt: "Foto de Carlos Parra",
+  lightMode: "Modo claro",
   liveDemo: "Ver en producción",
   contributionsTitle: "Lo que construí",
   gradingTitle: "Cómo califica la IA",

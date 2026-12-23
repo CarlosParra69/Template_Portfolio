@@ -16,7 +16,7 @@ export function MobileMenu({ items, label }: { items: { href: string; label: str
             <li key={item.href}>
               <a
                 href={item.href}
-                className="block rounded-xl px-4 py-3 hover:bg-white/10"
+                className="block rounded-xl px-4 py-3 hover:bg-paper/10"
                 onClick={() => document.getElementById(MENU_ID)?.hidePopover()}
               >
                 {item.label}

@@ -41,6 +41,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     energy: uniform("u_energy"),
     pointer: uniform("u_pointer"),
     ripples: uniform("u_ripples"),
+    light: uniform("u_light"),
   };
   const ripples = new Float32Array(MAX_RIPPLES * 3).fill(-10);
   const target = { x: 0.35, y: 0.1 };
@@ -71,6 +72,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     gl.uniform1f(uniforms.energy, 1 - 0.5 * Math.min(window.scrollY / wrapper.clientHeight, 1));
     gl.uniform3f(uniforms.pointer, pointer.x, pointer.y, pointer.strength);
     gl.uniform3fv(uniforms.ripples, ripples);
+    gl.uniform1f(uniforms.light, document.documentElement.dataset.theme === "light" ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

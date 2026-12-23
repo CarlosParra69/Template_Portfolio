@@ -14,6 +14,7 @@ uniform float u_time;
 uniform float u_energy;
 uniform vec3 u_pointer;
 uniform vec3 u_ripples[4];
+uniform float u_light;
 out vec4 outColor;
 
 float hash(vec2 p) {
@@ -81,6 +82,15 @@ void main() {
   color += rose * wave * 0.22;
   // La columna del texto queda más calmada, y todo baja de intensidad al desplazarse.
   color = mix(ink, color, mix(0.6, 1.0, smoothstep(-0.5, 0.4, p.x)) * u_energy);
+  // Tema claro: el mismo líquido en rosa pálido sobre blanco cálido.
+  if (u_light > 0.5) {
+    vec3 paper = vec3(0.969, 0.961, 0.961);
+    color = mix(paper, vec3(0.996, 0.804, 0.827), body);
+    color = mix(color, vec3(0.984, 0.643, 0.690), smoothstep(0.55, 0.85, h));
+    color += vec3(gloss * body * 0.3);
+    color = mix(color, rose, wave * 0.3);
+    color = mix(paper, color, mix(0.35, 0.8, smoothstep(-0.5, 0.4, p.x)) * u_energy);
+  }
   color += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
   outColor = vec4(color, 1.0);
 }`;

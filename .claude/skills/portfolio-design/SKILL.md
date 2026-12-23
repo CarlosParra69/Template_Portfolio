@@ -21,6 +21,8 @@ Un solo acento (rojo sobre negro suavizado) y un solo elemento firma, «¿Cómo 
 
 Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `wdth`), como sustituto libre de Instagram Sans, que es de Meta; JetBrains Mono solo en terminal y código.
 
+Hay tema oscuro (por defecto) y claro, con botón en el encabezado (`components/layout/theme-toggle.tsx`). El claro redefine los tokens en `html[data-theme="light"]`: ink `#f7f5f5`, paper `#1c1917`, muted `#57534e`, rose `#be123c`. Para que algo siga al tema usa los tokens o `rgb(var(--tint) / x)`, nunca blanco fijo (salvo brillos). Lo prueba `e2e/theme.spec.ts`.
+
 ## Vidrio líquido
 
 - Solo en lo que flota: encabezado, terminal, archivo de reglas y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
