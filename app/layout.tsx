@@ -6,14 +6,16 @@ import { LiquidCanvas } from "@/components/effects/liquid-canvas";
 import { InlineScript } from "@/components/ui/inline-script";
 import { ui } from "@/lib/content";
 import { cx } from "@/lib/cx";
+import { detectDevice } from "@/lib/device";
 import "./globals.css";
 
 // Instagram Sans es de Meta y no se puede usar aquí: Mona Sans es la libre más parecida con ancho variable.
 const sans = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", preload: false });
 
-// Solo Chromium aplica filtros SVG en backdrop-filter; se detecta antes del primer pintado.
-const detectRefraction = `document.documentElement.dataset.refraction=navigator.userAgentData?"true":"false"`;
+// Corre antes del primer pintado. Los celulares llevan efectos ligeros; en el resto,
+// solo Chromium aplica filtros SVG en backdrop-filter.
+const bootEffects = `{const d=document.documentElement.dataset,lite=(${detectDevice})({coarsePointer:matchMedia("(pointer: coarse)").matches,shortSide:Math.min(screen.width,screen.height)})==="móvil";d.lite=lite;d.refraction=!lite&&!!navigator.userAgentData}`;
 
 export const metadata: Metadata = { title: ui.siteTitle, description: ui.siteDescription };
 
@@ -21,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es" className={cx(sans.variable, mono.variable)} suppressHydrationWarning>
       <head>
-        <InlineScript html={detectRefraction} />
+        <InlineScript html={bootEffects} />
       </head>
       <body>
         <GlassFilter />

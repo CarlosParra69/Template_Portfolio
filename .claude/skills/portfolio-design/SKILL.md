@@ -41,6 +41,15 @@ Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `w
 - Cada escena arranca sus animaciones al montarse; `placement-demo.tsx` solo cambia de escena.
 - Preguntas y resultados son inventados y la nota visible lo dice. Nunca copies preguntas reales, precios, códigos de descuento, caras ni correos. Las grabaciones `.mkv` no se publican.
 
+## Celulares (modo ligero)
+
+`app/layout.tsx` marca `<html data-lite="true">` en celulares (táctil con lado corto menor a 600 px); PC y tablet van completos. Cada efecto nuevo necesita su versión ligera:
+
+- Sin refracción; solo el encabezado desenfoca.
+- El líquido pinta menos píxeles a 20 cuadros y se pausa al desplazar (`components/effects/liquid-canvas.tsx`).
+- Las animaciones de desplazamiento mueven solo `translate`, `scale` u `opacity`: cambiar el grosor o el ancho de la letra traba el celular.
+- Lo prueba `e2e/lite.spec.ts`.
+
 ## Ficha «¿Cómo está hecho?»
 
 Cada efecto nuevo trae su ficha:

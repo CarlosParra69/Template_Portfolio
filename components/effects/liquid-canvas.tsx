@@ -5,7 +5,6 @@ import { fragmentShader, vertexShader } from "@/components/effects/liquid-shader
 
 type Mode = "off" | "on";
 
-const FRAME_MS = 1000 / 30;
 const MAX_RIPPLES = 4;
 
 function createProgram(gl: WebGL2RenderingContext) {
@@ -31,6 +30,10 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   if (!gl || !program) return () => {};
   gl.useProgram(program);
 
+  // En celulares: menos cuadros, menos píxeles y en pausa mientras se desplaza.
+  const lite = document.documentElement.dataset.lite === "true";
+  const frameMs = 1000 / (lite ? 20 : 30);
+
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   const uniforms = {
     size: uniform("u_size"),
@@ -46,6 +49,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   let frame = 0;
   let last = 0;
   let next = 0;
+  let scrolled = -Infinity;
 
   const seconds = () => (performance.now() - origin) / 1000;
   // Coordenadas del shader: centro en (0, 0), lado corto igual a 1 y eje Y hacia arriba.
@@ -72,7 +76,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
 
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop);
-    if (now - last < FRAME_MS) return;
+    if (now - last < frameMs || (lite && now - scrolled < 150)) return;
     last = now;
     draw(seconds());
   };
@@ -86,7 +90,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
 
   const resize = () => {
     // Media resolución con DPR máximo 1.5: el líquido es suave y no necesita más.
-    const scale = Math.min(window.devicePixelRatio, 1.5) * 0.5;
+    const scale = lite ? 0.35 : Math.min(window.devicePixelRatio, 1.5) * 0.5;
     canvas.width = Math.max(1, Math.round(wrapper.clientWidth * scale));
     canvas.height = Math.max(1, Math.round(wrapper.clientHeight * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -95,6 +99,9 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   const onMove = (event: PointerEvent) => {
     Object.assign(target, toSpace(event));
     pointer.strength = 1;
+  };
+  const onScroll = () => {
+    scrolled = performance.now();
   };
   const onDown = (event: PointerEvent) => {
     const { x, y } = toSpace(event);
@@ -112,6 +119,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   play();
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onDown, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", play);
   canvas.addEventListener("webglcontextlost", onLost);
 
@@ -120,6 +128,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     observer.disconnect();
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerdown", onDown);
+    window.removeEventListener("scroll", onScroll);
     document.removeEventListener("visibilitychange", play);
     canvas.removeEventListener("webglcontextlost", onLost);
   };
