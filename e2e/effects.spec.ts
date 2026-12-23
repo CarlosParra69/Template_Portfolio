@@ -116,10 +116,10 @@ test("las letras del nombre reaccionan al cursor", async ({ page }) => {
   await page.goto("/");
   await expect(lens(page)).toBeAttached();
   const letter = page.locator("h1 [data-letter]").first();
-  const settings = () => letter.evaluate((el: HTMLElement) => el.style.fontVariationSettings);
-  expect(await settings()).toBe("");
+  const weight = () => letter.evaluate((el: HTMLElement) => el.style.fontWeight);
+  expect(await weight()).toBe("");
   const box = (await letter.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await expect.poll(settings).toMatch(/"wdth" 1(0[5-9]|10)/);
+  await expect.poll(weight).toMatch(/^4\d\d$/);
   await expect(page.getByRole("heading", { level: 1, name: "Carlos Parra" })).toBeVisible();
 });

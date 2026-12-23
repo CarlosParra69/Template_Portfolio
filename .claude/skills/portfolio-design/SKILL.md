@@ -19,7 +19,7 @@ Un solo acento (rojo sobre negro suavizado) y un solo elemento firma, «¿Cómo 
 | rose | `#fb7185` | brillos, foco, prompt |
 | wine | `#4c0519` | profundidad del líquido |
 
-Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `wdth`), como sustituto libre de Instagram Sans, que es de Meta; JetBrains Mono solo en terminal y código.
+Tipografía (`app/layout.tsx`): Ubuntu Sans Mono, la de la terminal de Ubuntu, en todo el sitio (grosores 400 a 700). Solo la demo del Placement Test usa la letra del sistema, porque imita la aplicación real. Los títulos de la portada se teclean (`components/ui/typing-titles.tsx`, lista en `profile.titles`): solo trabajo hecho de verdad.
 
 Hay tema oscuro (por defecto) y claro, con botón en el encabezado (`components/layout/theme-toggle.tsx`). El claro redefine los tokens en `html[data-theme="light"]`: ink `#f7f5f5`, paper `#1c1917`, muted `#57534e`, rose `#be123c`. Para que algo siga al tema usa los tokens o `rgb(var(--tint) / x)`, nunca blanco fijo (salvo brillos). Lo prueba `e2e/theme.spec.ts`.
 

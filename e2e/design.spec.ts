@@ -30,8 +30,24 @@ test("usa las tipografías del diseño", async ({ page }) => {
       .locator(selector)
       .first()
       .evaluate((el) => getComputedStyle(el).fontFamily);
-  expect(await family("h1")).toMatch(/Mona.?Sans/i);
-  expect(await family("body")).toMatch(/Mona.?Sans/i);
+  for (const selector of ["h1", "body", "header nav a", ".terminal-log"]) {
+    expect(await family(selector), selector).toMatch(/^"?Ubuntu.?Sans.?Mono/i);
+  }
+  // La demo imita la aplicación real, que no usa letra de terminal.
+  expect(await family(".demo-screen")).toMatch(/^system-ui/);
+});
+
+test("a 1024 px el menú del encabezado cabe en una línea", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/");
+  const links = await page.locator("header nav:visible a").evaluateAll((items) =>
+    items.map((item) => ({ top: Math.round(item.getBoundingClientRect().top), height: item.getBoundingClientRect().height })),
+  );
+  expect(new Set(links.map((link) => link.top)).size).toBe(1);
+  for (const link of links) expect(link.height).toBeLessThan(40);
+  const header = (await page.locator("header .glass").first().boundingBox())!;
+  const last = (await page.locator("header .glass .icon-btn:visible").last().boundingBox())!;
+  expect(last.x + last.width).toBeLessThanOrEqual(header.x + header.width);
 });
 
 for (const width of [360, 390]) {

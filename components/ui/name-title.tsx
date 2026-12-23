@@ -5,7 +5,7 @@ import { Fragment, useEffect, useRef } from "react";
 // Distancia, en px, hasta la que el cursor afecta una letra.
 const RADIUS = 160;
 
-/** El nombre letra por letra: la que está cerca del cursor se adelgaza y se ensancha. */
+/** El nombre letra por letra: la que está cerca del cursor se adelgaza. */
 export function NameTitle({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -21,8 +21,7 @@ export function NameTitle({ text, className }: { text: string; className?: strin
       for (const letter of letters) {
         const box = letter.getBoundingClientRect();
         const near = Math.max(0, 1 - Math.hypot(x - box.x - box.width / 2, y - box.y - box.height / 2) / RADIUS);
-        letter.style.fontVariationSettings = near ? `"wdth" ${Math.round(100 + 10 * near)}` : "";
-        letter.style.fontWeight = near ? `${Math.round(750 - 450 * near)}` : "";
+        letter.style.fontWeight = near ? `${Math.round(700 - 300 * near)}` : "";
       }
     };
     const move = (event: PointerEvent) => {

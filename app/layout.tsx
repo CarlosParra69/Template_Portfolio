@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Mona_Sans } from "next/font/google";
+import { Ubuntu_Sans_Mono } from "next/font/google";
 import { CursorLens } from "@/components/effects/cursor-lens";
 import { GlassFilter } from "@/components/effects/glass-filter";
 import { LiquidCanvas } from "@/components/effects/liquid-canvas";
 import { InlineScript } from "@/components/ui/inline-script";
 import { ui } from "@/lib/content";
-import { cx } from "@/lib/cx";
 import { detectDevice } from "@/lib/device";
 import "./globals.css";
 
-// Instagram Sans es de Meta y no se puede usar aquí: Mona Sans es la libre más parecida con ancho variable.
-const sans = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", preload: false });
+// La letra de la terminal de Ubuntu, en todo el sitio.
+const mono = Ubuntu_Sans_Mono({ subsets: ["latin"], variable: "--font-ubuntu" });
 
 // Corre antes del primer pintado. Aplica el tema elegido (oscuro si no hay). Los celulares llevan efectos ligeros; en el resto,
 // solo Chromium aplica filtros SVG en backdrop-filter.
@@ -21,7 +19,7 @@ export const metadata: Metadata = { title: ui.siteTitle, description: ui.siteDes
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={cx(sans.variable, mono.variable)} suppressHydrationWarning>
+    <html lang="es" className={mono.variable} suppressHydrationWarning>
       <head>
         <InlineScript html={bootEffects} />
       </head>

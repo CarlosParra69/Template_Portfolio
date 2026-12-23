@@ -63,7 +63,7 @@ test.describe("sin JavaScript", () => {
 
   test("titular, experiencia y CV visibles", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText(profile.headline).first()).toBeVisible();
+    await expect(page.getByText(profile.titles[0], { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Immiland Canada").first()).toBeVisible();
     await expect(page.locator(`a[href="${profile.cvPath}"]`).first()).toBeVisible();
   });
@@ -83,7 +83,7 @@ async function overflowing(page: Page, width: number) {
   );
 }
 
-for (const width of [360, 390, 820, 1440]) {
+for (const width of [360, 390, 820, 1024, 1440]) {
   test(`sin scroll horizontal a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -101,7 +101,7 @@ for (const viewport of [
     await page.goto("/");
     const hero = page.locator("#inicio");
     await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 0.99 });
-    await expect(hero.getByText(profile.headline).first()).toBeInViewport({ ratio: 0.99 });
+    await expect(hero.getByTestId("typed-title")).toBeInViewport({ ratio: 0.99 });
     await expect(hero.getByText(profile.location).first()).toBeInViewport({ ratio: 0.99 });
     await expect(hero.locator(`a[href="${profile.cvPath}"]`).first()).toBeInViewport({ ratio: 0.99 });
   });

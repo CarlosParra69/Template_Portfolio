@@ -4,6 +4,18 @@
 export const profile = {
   name: "Carlos Parra",
   headline: "Desarrollador Full Stack · Programación agéntica y supervisión de agentes de IA",
+  // Se teclean en la portada. Cada uno sale de trabajo hecho en Immiland o en proyectos propios.
+  titles: [
+    "Desarrollador Full Stack",
+    "Programación agéntica",
+    "Supervisión de agentes de IA",
+    "AI Engineering",
+    "AI Trainer",
+    "Backend con NestJS",
+    "Frontend con React",
+    "DevOps en VPS Linux",
+    "Automatización e integraciones",
+  ],
   location: "Bogotá, Colombia. Trabajo desde casa, en remoto o híbrido.",
   email: "carlosalbertoparrabejarano@gmail.com",
   phone: "+57 311 238 9280",

@@ -8,9 +8,9 @@
   --color-red: #e11d48;
   --color-rose: #fb7185;
   --color-wine: #4c0519;
-  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", monospace;
+  --font-sans: var(--font-ubuntu), ui-monospace, "DejaVu Sans Mono", monospace;
+  --font-display: var(--font-ubuntu), ui-monospace, "DejaVu Sans Mono", monospace;
+  --font-mono: var(--font-ubuntu), ui-monospace, "DejaVu Sans Mono", monospace;
 }
 
 @layer base {
@@ -85,16 +85,14 @@
 
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 100;
-    font-weight: 750;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.05;
   }
 
   .title {
     font-size: clamp(2.25rem, 5.5vw, 4rem);
-    font-variation-settings: "wdth" 96;
-    font-weight: 720;
+    font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -538,9 +536,24 @@
   }
 
   .name-letter {
-    transition:
-      font-weight 0.25s ease-out,
-      font-variation-settings 0.25s ease-out;
+    transition: font-weight 0.25s ease-out;
+  }
+
+  /* Cursor de terminal al final del título que se está escribiendo. */
+  .caret {
+    display: inline-block;
+    width: 0.55ch;
+    height: 1.1em;
+    margin-left: 0.1em;
+    vertical-align: text-bottom;
+    background: var(--color-rose);
+    animation: caret 1s steps(1) infinite;
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
   }
 
   /* Animaciones ligadas al desplazamiento; sin soporte no hay ninguna. */
@@ -591,8 +604,7 @@
 
   @keyframes title-grow {
     from {
-      font-weight: 200;
-      font-variation-settings: "wdth" 75;
+      font-weight: 400;
     }
   }
 

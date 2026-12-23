@@ -83,6 +83,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   color: var(--navy);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 1.75cqw;
   line-height: 1.35;
   animation: d-fade 0.35s both;
