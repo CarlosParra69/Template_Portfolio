@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { profile, ui } from "@/lib/content";
 import { detectDevice } from "@/lib/device";
+import { effectsPaused } from "@/lib/effects";
 import { COMMANDS, runCommand, type TerminalAction } from "@/lib/terminal";
 
 type Entry = { id: number; command: string; lines: string[] };
@@ -44,7 +45,7 @@ export function Terminal() {
       const { lines } = runCommand(INTRO, { device: currentDevice() });
       setEntries((list) => (list.length ? list : [{ id: 0, command: INTRO, lines }]));
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (effectsPaused()) {
       answer();
       return;
     }

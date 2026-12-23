@@ -8,7 +8,7 @@ import { dedent, techniques, type Support, type TechniqueId } from "@/lib/techni
 const supportText: Record<Support, string> = { sí: ui.supportYes, parcial: ui.supportPartial, no: ui.supportNo };
 
 /** Botón que abre la ficha técnica de un efecto en un diálogo nativo. */
-export function HowItWorks({ id, showName = false }: { id: TechniqueId; showName?: boolean }) {
+export function HowItWorks({ id }: { id: TechniqueId }) {
   const technique = techniques[id];
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -25,11 +25,11 @@ export function HowItWorks({ id, showName = false }: { id: TechniqueId; showName
         type="button"
         className="how-button"
         aria-haspopup="dialog"
-        aria-label={showName ? undefined : `${ui.howItWorks} ${technique.name}`}
+        aria-label={`${ui.howItWorks} ${technique.name}`}
         onClick={open}
       >
         <Code aria-hidden="true" className="size-4 text-rose" />
-        {showName ? technique.name : ui.howItWorks}
+        {ui.howItWorks}
       </button>
       {/* Un clic fuera del contenido llega al propio diálogo y lo cierra. */}
       <dialog

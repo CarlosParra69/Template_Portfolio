@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { agentRules, profile, ui } from "../lib/content";
+import { pauseEffects } from "./helpers";
 
 const log = (page: Page) => page.getByRole("log");
 const run = async (page: Page, command: string) => {
@@ -39,16 +40,16 @@ test("proyectos desplaza hasta el proyecto y clear limpia", async ({ page }) => 
   await expect(log(page)).toBeEmpty();
 });
 
-test("con movimiento reducido la salida es inmediata", async ({ page }) => {
+test("con los efectos pausados la salida es inmediata", async ({ page }) => {
   // Con el reloj detenido no corre ningún temporizador: la salida no puede depender de uno.
   await page.clock.install({ time: new Date("2026-01-01T00:00:00") });
   await page.clock.pauseAt(new Date("2026-01-01T00:00:01"));
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await pauseEffects(page);
   await page.goto("/");
   await expect(log(page)).toContainText(profile.headline);
 });
 
-test("con movimiento normal la intro se teclea con el paso del tiempo", async ({ page }) => {
+test("con los efectos activos la intro se teclea con el paso del tiempo", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-01-01T00:00:00") });
   await page.clock.pauseAt(new Date("2026-01-01T00:00:01"));
   await page.goto("/");

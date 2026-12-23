@@ -1,6 +1,6 @@
 # Portafolio de Carlos Parra
 
-Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético y una ficha «¿Cómo está hecho?» por cada efecto.
+Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético y fichas «¿Cómo está hecho?» en la terminal y la gráfica.
 
 ## Correrlo
 
@@ -37,6 +37,6 @@ pnpm test:e2e
 2. En [vercel.com/new](https://vercel.com/new), importa el repositorio. Vercel detecta Next.js y no hace falta configurar variables de entorno.
 3. Pulsa *Deploy*. Cada `push` a la rama principal vuelve a publicar.
 
-## Si no ves el vidrio o las animaciones
+## Efectos
 
-El sitio respeta los ajustes del sistema. En Windows revisa **Configuración → Accesibilidad → Efectos visuales**: activa *Efectos de transparencia* y *Efectos de animación*. Con ellos apagados, los paneles son sólidos y nada se mueve solo.
+Están activos para todos, aunque el sistema pida reducir el movimiento o la transparencia. El botón de pausa del encabezado los apaga (paneles sólidos y nada se mueve solo) y la elección se recuerda en ese navegador.

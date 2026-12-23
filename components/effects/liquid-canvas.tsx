@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fragmentShader, vertexShader } from "@/components/effects/liquid-shader";
+import { effectsPaused, onEffectsChange } from "@/lib/effects";
 
 type Mode = "off" | "static" | "on";
 
@@ -44,7 +45,6 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   const target = { x: 0.35, y: 0.1 };
   const pointer = { ...target, strength: 0 };
   const origin = performance.now();
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let last = 0;
   let next = 0;
@@ -82,7 +82,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   const play = () => {
     cancelAnimationFrame(frame);
     if (gl.isContextLost()) return;
-    if (reduced.matches) {
+    if (effectsPaused()) {
       setMode("static");
       draw(STILL_SECONDS);
       return;
@@ -97,10 +97,10 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     canvas.width = Math.max(1, Math.round(wrapper.clientWidth * scale));
     canvas.height = Math.max(1, Math.round(wrapper.clientHeight * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
-    if (reduced.matches) draw(STILL_SECONDS);
+    if (effectsPaused()) draw(STILL_SECONDS);
   };
   const onScroll = () => {
-    if (reduced.matches && !gl.isContextLost()) draw(STILL_SECONDS);
+    if (effectsPaused() && !gl.isContextLost()) draw(STILL_SECONDS);
   };
 
   const onMove = (event: PointerEvent) => {
@@ -125,7 +125,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
   window.addEventListener("pointerdown", onDown, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", play);
-  reduced.addEventListener("change", play);
+  const unsubscribe = onEffectsChange(play);
   canvas.addEventListener("webglcontextlost", onLost);
 
   return () => {
@@ -135,7 +135,7 @@ function runLiquid(wrapper: HTMLElement, canvas: HTMLCanvasElement, setMode: (mo
     window.removeEventListener("pointerdown", onDown);
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("visibilitychange", play);
-    reduced.removeEventListener("change", play);
+    unsubscribe();
     canvas.removeEventListener("webglcontextlost", onLost);
   };
 }

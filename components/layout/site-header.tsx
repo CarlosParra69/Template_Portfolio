@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { EffectsToggle } from "@/components/layout/effects-toggle";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { profile, ui } from "@/lib/content";
@@ -31,6 +32,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <EffectsToggle />
           <a href={profile.cvPath} download className="btn btn-primary btn-small max-sm:hidden">
             <Download aria-hidden="true" className="size-4" />
             {ui.downloadCv}

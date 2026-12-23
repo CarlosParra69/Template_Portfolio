@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/ui/how-it-works";
 import { share } from "@/lib/commits";
 import { commitStats, ui } from "@/lib/content";
 import { cx } from "@/lib/cx";
+import { effectsPaused } from "@/lib/effects";
 
 const RADIUS = 82;
 const LENGTH = 2 * Math.PI * RADIUS;
@@ -25,8 +26,7 @@ export function CommitDonut() {
   const total = part.carlos + part.nicolas;
   const percents = share(part.carlos, part.nicolas);
   const select = (next: typeof id) => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("startViewTransition" in document)) return setId(next);
+    if (effectsPaused() || !("startViewTransition" in document)) return setId(next);
     document.startViewTransition(() => flushSync(() => setId(next)));
   };
   let start = 0;

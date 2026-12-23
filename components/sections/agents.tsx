@@ -1,8 +1,6 @@
 import { SectionTitle } from "@/components/ui/section-title";
 import { GlassPanel } from "@/components/ui/glass-panel";
-import { HowItWorks } from "@/components/ui/how-it-works";
 import { agentRules, ui, verificationSteps } from "@/lib/content";
-import { techniqueIds } from "@/lib/techniques";
 
 export function Agents() {
   return (
@@ -30,16 +28,6 @@ export function Agents() {
           </ol>
         </div>
       </div>
-      <p className="mt-12 text-muted">
-        {ui.builtWithNote} {ui.techniquesIntro}
-      </p>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {techniqueIds.map((id) => (
-          <li key={id}>
-            <HowItWorks id={id} showName />
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

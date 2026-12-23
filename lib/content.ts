@@ -91,20 +91,21 @@ export const commitStats: { id: "frontend" | "backend"; label: string; carlos: n
   { id: "backend", label: "Backend", carlos: 33, nicolas: 30 },
 ];
 
+// Recomendaciones para pedir correcciones a un agente.
 export const agentRules = [
-  "Pregúntame antes de hacer cualquier cambio.",
-  "Nada de enlaces ni variables de entorno escritos en el código.",
-  "Sin lógica quemada: los datos van en la base de datos.",
-  "Entrégame el .sql aparte: lo reviso a mano con el equipo.",
-  "Si pido cambiar una funcionalidad completa, migra: sin lógica heredada.",
-  "Lo pequeño pero vital, como los pagos, se toca con bisturí.",
+  "Describe qué esperabas y qué pasó; «no funciona» no basta.",
+  "Da los pasos para repetir el fallo y pega el error completo.",
+  "Pide la causa antes del arreglo, para que no tape el síntoma.",
+  "Delimita el alcance: qué puede tocar y qué debe quedar igual.",
+  "Di cómo se comprobará que quedó bien.",
+  "Pide una corrección a la vez.",
 ];
 
 export const verificationSteps = [
-  { title: "Leo los tests", detail: "Por ejemplo, 12/12 passed. Si algo falla, no hay entrega." },
-  { title: "Pruebo como usuario real", detail: "Recorro el flujo completo como lo hará quien lo use." },
-  { title: "Reporto al agente", detail: "Describo qué falló y pido la corrección." },
-  { title: "Convierto el fallo en regla", detail: "La regla queda escrita para que no se repita." },
+  { title: "Exige la prueba", detail: "El test que reproduce el fallo debe pasar, y los demás también." },
+  { title: "Pruébalo como usuario real", detail: "Recorre el flujo completo, no solo la parte corregida." },
+  { title: "Pregunta qué quedó sin verificar", detail: "Así sabes qué te toca revisar a ti." },
+  { title: "Guarda lo aprendido", detail: "Déjalo escrito como regla para que el fallo no se repita." },
 ];
 
 export const skillGroups: { group: string; items: { name: string; icon?: string }[] }[] = [
@@ -241,10 +242,9 @@ export const ui: Record<string, string> = {
   chartShare: "Porcentaje",
   agentsTitle: "Cómo superviso agentes de IA",
   agentsIntro:
-    "Trabajo con agentes que escriben código y soy quien decide si se entrega. Estas son las reglas que les pongo y cómo verifico.",
-  agentRulesFile: "reglas-del-agente.md",
-  verificationTitle: "Antes de entregar",
-  builtWithNote: "Este sitio lo construyó Claude Code bajo mi supervisión.",
+    "Trabajo con agentes que escriben código y soy quien decide si se entrega. Una corrección mal pedida trae otra ronda: esto es lo que conviene cuidar al pedirla.",
+  agentRulesFile: "pedir-correcciones.md",
+  verificationTitle: "Cuando el agente responda",
   experienceTitle: "Experiencia",
   skillsTitle: "Habilidades y herramientas",
   languagesTitle: "Idiomas",
@@ -255,9 +255,10 @@ export const ui: Record<string, string> = {
   teamTitle: "Equipo de 4",
   contactTitle: "Hablemos",
   contactIntro: "Colaboro en proyectos de desarrollo full stack y agentes de IA.",
-  footerRights: "Hecho en Bogotá",
   howItWorks: "¿Cómo está hecho?",
   close: "Cerrar",
+  effectsPause: "Pausar efectos",
+  effectsResume: "Activar efectos",
   techniqueCode: "Código de este sitio",
   techniqueSupport: "En tu navegador",
   supportYes: "Funciona completo",
@@ -274,7 +275,7 @@ export const ui: Record<string, string> = {
   terminalHelpWhoami: "quién soy",
   terminalHelpProyectos: "va al proyecto destacado",
   terminalHelpExperiencia: "va a mi experiencia",
-  terminalHelpAgentes: "mis reglas para agentes",
+  terminalHelpAgentes: "cómo pedir correcciones a un agente",
   terminalHelpCv: "descarga mi CV",
   terminalHelpContacto: "cómo contactarme",
   terminalHelpClear: "limpia la pantalla",
@@ -283,33 +284,12 @@ export const ui: Record<string, string> = {
   terminalGoingProjects: "Abriendo el proyecto destacado…",
   terminalGoingExperience: "Abriendo la experiencia…",
   terminalDownloadingCv: "Descargando el CV…",
-  techniquesIntro: "Así está hecho cada efecto:",
 };
 
 export const techniqueTexts = {
-  glass: {
-    name: "Vidrio líquido",
-    how: "Cada panel desenfoca y satura lo que hay detrás. En Chromium, además, un filtro SVG desplaza los píxeles de los bordes con un mapa de color, como una lente; en otros navegadores queda el esmerilado.",
-  },
-  liquid: {
-    name: "Fondo líquido",
-    how: "Un shader WebGL2 propio, sin librerías: ruido deformado por otro ruido y brillos calculados con la pendiente de la superficie. Corre a media resolución y 30 cuadros por segundo, se pausa si la pestaña no está a la vista y el cursor lo empuja.",
-  },
   terminal: {
     name: "Terminal interactiva",
-    how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami y, con movimiento reducido, responde de inmediato.",
-  },
-  cursor: {
-    name: "Cursor magnético",
-    how: "Una lente sigue al cursor, toma la forma de botones y enlaces y atrae unos píxeles a los más pequeños. En pantallas táctiles se cambia por una onda donde tocas.",
-  },
-  scroll: {
-    name: "Animaciones al desplazarse",
-    how: "CSS puro: animation-timeline: view() avanza cada entrada según cuánto se ve, sin escuchar el scroll en JavaScript. Donde no hay soporte, el contenido aparece tal cual.",
-  },
-  titles: {
-    name: "Títulos variables",
-    how: "Una sola fuente variable: los títulos ganan grosor y ancho al entrar en pantalla y, en el nombre, cada letra reacciona a la cercanía del cursor.",
+    how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami y, con los efectos pausados, responde de inmediato.",
   },
   donut: {
     name: "Gráfica de commits",

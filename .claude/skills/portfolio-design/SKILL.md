@@ -19,21 +19,22 @@ Un solo acento (rojo sobre negro suavizado) y un solo elemento firma, «¿Cómo 
 | rose | `#fb7185` | brillos, foco, prompt |
 | wine | `#4c0519` | profundidad del líquido |
 
-Tipografías (`app/layout.tsx`): Bricolage Grotesque en títulos (ejes `opsz` y `wdth`), Instrument Sans en texto, JetBrains Mono solo en terminal y código.
+Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `wdth`), como sustituto libre de Instagram Sans, que es de Meta; JetBrains Mono solo en terminal y código.
 
 ## Vidrio líquido
 
 - Solo en lo que flota: encabezado, terminal, archivo de reglas, gráfica y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
 - Receta: tinte translúcido, `blur` 18px y `saturate` 1.7, brillo `::before` en `--gx`/`--gy` que sigue al cursor.
 - En Chromium se suma la refracción `url(#liquid-glass)` de `components/effects/glass-filter.tsx`, activada antes de pintar con `data-refraction`.
-- Con transparencia reducida el panel es sólido.
+- Con los efectos pausados (`data-effects="off"`) el panel es sólido.
 - No pongas `overflow: hidden` en un panel con animaciones `view()`: usa `overflow: clip`.
 
 ## Movimiento
 
 - El movimiento responde a la persona (cursor, toque, clic, desplazamiento). Nada de fundidos genéricos por sección.
-- Las animaciones de desplazamiento van en CSS, dentro de `@supports (animation-timeline: view())` y `prefers-reduced-motion: no-preference`.
-- Con movimiento reducido nada se mueve solo: líquido fijo, sin lente ni onda, terminal inmediata.
+- Los efectos están activos para todos, también si el sistema pide reducirlos (decisión de Carlos). No uses `prefers-reduced-motion` ni `prefers-reduced-transparency`: usa `lib/effects.ts` en JavaScript y `html:not([data-effects="off"])` en CSS.
+- El botón del encabezado (`components/layout/effects-toggle.tsx`) pausa todo y se recuerda: líquido fijo, vidrio sólido, sin lente ni onda, terminal inmediata. Todo efecto nuevo debe obedecerlo.
+- Las animaciones de desplazamiento van en CSS, dentro de `@supports (animation-timeline: view())`.
 - El contenido se lee sin JavaScript y sin animaciones.
 
 ## Ficha «¿Cómo está hecho?»
@@ -43,7 +44,7 @@ Cada efecto nuevo trae su ficha:
 1. Añade el id a `TechniqueId` y su entrada en `lib/techniques.ts`; los textos van en `lib/content.ts`.
 2. `code` son líneas copiadas tal cual de `source`; `tests/unit/techniques.test.ts` falla si dejan de coincidir.
 3. `support()` responde `sí`, `parcial` o `no` según lo que el navegador hace de verdad.
-4. Pon `<HowItWorks id="…" />` junto al efecto; el índice de la sección de agentes se llena solo.
+4. Pon `<HowItWorks id="…" />` junto al efecto. No hay índice de fichas: una ficha sin botón no se ve.
 
 ## Contenido
 

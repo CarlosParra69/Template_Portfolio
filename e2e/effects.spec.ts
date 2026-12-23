@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { pauseEffects, systemReduces } from "./helpers";
 
 const liquid = (page: Page) => page.locator("[data-liquid]");
 const lens = (page: Page) => page.getByTestId("cursor-lens");
@@ -32,12 +33,38 @@ test("al perder el contexto vuelve al degradado", async ({ page }) => {
   await expect(liquid(page)).toHaveAttribute("data-liquid", "off");
 });
 
-test("con movimiento reducido el fondo queda fijo y no hay lente", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("los efectos corren aunque el sistema pida reducirlos", async ({ page }) => {
+  await systemReduces(page);
   await page.goto("/");
-  await expect(liquid(page)).toHaveAttribute("data-liquid", "static");
+  await expect(liquid(page)).toHaveAttribute("data-liquid", "on");
   await page.mouse.move(600, 400);
-  await expect(lens(page)).toHaveCount(0);
+  await expect(lens(page)).toBeAttached();
+  const backdrop = await page.locator("header .glass").first().evaluate((el) => getComputedStyle(el).backdropFilter);
+  expect(backdrop).toContain("url(");
+  // El líquido se mueve de verdad: dos capturas del fondo, sin el contenido, no pueden ser iguales.
+  await page.addStyleTag({ content: "body > :not([data-liquid]) { visibility: hidden }" });
+  await page.waitForTimeout(1500); // fundido de entrada del canvas
+  const before = await page.screenshot();
+  await page.waitForTimeout(800);
+  expect((await page.screenshot()).equals(before)).toBe(false);
+});
+
+test("Pausar efectos detiene todo, se recuerda al recargar y se puede volver atrás", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pausar efectos" }).click();
+  const paused = async () => {
+    await expect(liquid(page)).toHaveAttribute("data-liquid", "static");
+    await page.mouse.move(600, 400);
+    await expect(lens(page)).toHaveCount(0);
+    await expect(page.locator("header .glass").first()).toHaveCSS("backdrop-filter", "none");
+  };
+  await paused();
+  await page.reload();
+  await paused();
+  await page.getByRole("button", { name: "Activar efectos" }).click();
+  await expect(liquid(page)).toHaveAttribute("data-liquid", "on");
+  await page.mouse.move(500, 300);
+  await expect(lens(page)).toBeAttached();
 });
 
 test("la lente se pega a los botones", async ({ page }) => {
@@ -72,8 +99,8 @@ test.describe("en pantalla táctil", () => {
   });
 });
 
-test("con movimiento reducido cada sección está completa al llegar", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("con los efectos pausados cada sección está completa al llegar", async ({ page }) => {
+  await pauseEffects(page);
   await page.goto("/");
   for (const section of await page.locator("main section[id]").all()) {
     await section.scrollIntoViewIfNeeded();
@@ -97,8 +124,8 @@ test("los títulos ganan peso al entrar en pantalla", async ({ page }) => {
   await expect.poll(() => titleWeight(page)).toBeGreaterThanOrEqual(700);
 });
 
-test("con movimiento reducido el título no cambia de peso", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("con los efectos pausados el título no cambia de peso", async ({ page }) => {
+  await pauseEffects(page);
   await page.goto("/");
   await peek(page);
   expect(await titleWeight(page)).toBe(720);
@@ -112,7 +139,7 @@ test("las letras del nombre reaccionan al cursor", async ({ page }) => {
   expect(await settings()).toBe("");
   const box = (await letter.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await expect.poll(settings).toMatch(/"wdth" (9\d|100)/);
+  await expect.poll(settings).toMatch(/"wdth" 1(0[5-9]|10)/);
   await expect(page.getByRole("heading", { level: 1, name: "Carlos Parra" })).toBeVisible();
 });
 

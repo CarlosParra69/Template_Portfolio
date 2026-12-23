@@ -8,8 +8,8 @@
   --color-red: #e11d48;
   --color-rose: #fb7185;
   --color-wine: #4c0519;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", monospace;
 }
 
@@ -21,10 +21,8 @@
     scroll-padding-top: 5.5rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+  html:not([data-effects="off"]) {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -59,7 +57,7 @@
 
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 85;
+    font-variation-settings: "wdth" 100;
     font-weight: 750;
     letter-spacing: -0.02em;
     line-height: 1.05;
@@ -67,7 +65,7 @@
 
   .title {
     font-size: clamp(2.25rem, 5.5vw, 4rem);
-    font-variation-settings: "wdth" 90;
+    font-variation-settings: "wdth" 96;
     font-weight: 720;
     line-height: 1.02;
     letter-spacing: -0.025em;
@@ -187,17 +185,15 @@
     backdrop-filter: url(#liquid-glass) blur(var(--glass-refraction-blur)) saturate(1.8);
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .glass,
-    html[data-refraction="true"] .glass {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-      background: var(--color-surface);
-    }
+  /* Efectos pausados: vidrio sólido. */
+  html[data-effects="off"] .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-surface);
+  }
 
-    .glass::before {
-      display: none;
-    }
+  html[data-effects="off"] .glass::before {
+    display: none;
   }
 
   /* Fondo líquido: el degradado queda siempre detrás del canvas como respaldo. */
@@ -330,10 +326,8 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .terminal-line {
-      animation: none;
-    }
+  html[data-effects="off"] .terminal-line {
+    animation: none;
   }
 
   .terminal-form {
@@ -429,10 +423,8 @@
     filter: brightness(1.2);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .donut circle {
-      transition: none;
-    }
+  html[data-effects="off"] .donut circle {
+    transition: none;
   }
 
   .donut-total {
@@ -526,10 +518,8 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .technique-dialog[open] {
-      animation: none;
-    }
+  html[data-effects="off"] .technique-dialog[open] {
+    animation: none;
   }
 
   .code-block {
@@ -567,28 +557,26 @@
     view-transition-name: commits;
   }
 
-  /* Animaciones ligadas al desplazamiento; sin soporte o con movimiento reducido no hay ninguna. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .title-scroll > span {
-        animation: title-grow linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 35%;
-      }
+  /* Animaciones ligadas al desplazamiento; sin soporte o con los efectos pausados no hay ninguna. */
+  @supports (animation-timeline: view()) {
+    html:not([data-effects="off"]) .title-scroll > span {
+      animation: title-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
 
-      .rules-file li {
-        animation: type-in linear both;
-        animation-timeline: view();
-        animation-range: entry 20% cover 30%;
-      }
+    html:not([data-effects="off"]) .rules-file li {
+      animation: type-in linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
 
-      .timeline > li:not(:last-child)::after,
-      .steps > li:not(:last-child)::after {
-        transform-origin: top;
-        animation: draw-line linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 45%;
-      }
+    html:not([data-effects="off"]) .timeline > li:not(:last-child)::after,
+    html:not([data-effects="off"]) .steps > li:not(:last-child)::after {
+      transform-origin: top;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
     }
   }
 
@@ -682,10 +670,8 @@
     background: #fff;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .gallery {
-      scroll-behavior: smooth;
-    }
+  html:not([data-effects="off"]) .gallery {
+    scroll-behavior: smooth;
   }
 
   .steps {

@@ -1,13 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { placementTest } from "../lib/content";
-
-// Se fija siempre: Chrome hereda el ajuste del sistema y la prueba no puede depender de él.
-async function transparency(page: Page, value: "reduce" | "no-preference") {
-  const session = await page.context().newCDPSession(page);
-  await session.send("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-transparency", value }],
-  });
-}
+import { pauseEffects } from "./helpers";
 
 const backdrop = (page: Page) =>
   page
@@ -16,7 +9,6 @@ const backdrop = (page: Page) =>
     .evaluate((el) => getComputedStyle(el).backdropFilter);
 
 test("en Chrome el vidrio refracta con el filtro SVG", async ({ page }) => {
-  await transparency(page, "no-preference");
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-refraction", "true");
   await expect(page.locator("filter#liquid-glass")).toBeAttached();
@@ -27,15 +19,14 @@ test("sin userAgentData usa el respaldo esmerilado", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined, configurable: true });
   });
-  await transparency(page, "no-preference");
   await page.goto("/");
   const value = await backdrop(page);
   expect(value).toContain("blur(");
   expect(value).not.toContain("url(");
 });
 
-test("con transparencia reducida el vidrio es sólido", async ({ page }) => {
-  await transparency(page, "reduce");
+test("con los efectos pausados el vidrio es sólido", async ({ page }) => {
+  await pauseEffects(page);
   await page.goto("/");
   const style = await page
     .locator(".glass")
@@ -58,8 +49,8 @@ test("usa las tipografías del diseño", async ({ page }) => {
       .locator(selector)
       .first()
       .evaluate((el) => getComputedStyle(el).fontFamily);
-  expect(await family("h1")).toMatch(/Bricolage/i);
-  expect(await family("body")).toMatch(/Instrument/i);
+  expect(await family("h1")).toMatch(/Mona.?Sans/i);
+  expect(await family("body")).toMatch(/Mona.?Sans/i);
 });
 
 for (const width of [360, 390]) {
@@ -88,7 +79,7 @@ for (const width of [360, 390]) {
 }
 
 test("al retroceder con el teclado, el foco no queda bajo el encabezado", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" }); // desplazamiento instantáneo
+  await pauseEffects(page); // desplazamiento instantáneo
   await page.goto("/");
   await page.locator("#contacto a").last().focus();
   const covered: string[] = [];
