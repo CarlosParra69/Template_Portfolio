@@ -1,6 +1,6 @@
 import { techniqueTexts } from "@/lib/content";
 
-export type TechniqueId = "demo" | "terminal" | "donut";
+export type TechniqueId = "demo" | "terminal";
 export type Support = "sí" | "parcial" | "no";
 
 type Technique = { name: string; how: string; source: string; code: string; support: () => Support };
@@ -27,16 +27,6 @@ export const techniques: Record<TechniqueId, Technique> = {
       "  if (isCommand(name)) return commands[name](device);",
     ),
     support: () => "sí",
-  },
-  donut: {
-    ...techniqueTexts.donut,
-    source: "components/charts/commit-donut.tsx",
-    code: lines(
-      "              strokeDasharray={`${Math.max(row.length - GAP, 0)} ${LENGTH}`}",
-      "              strokeDashoffset={-(row.start + GAP / 2)}",
-      '              transform="rotate(-90 100 100)"',
-    ),
-    support: () => ("startViewTransition" in document ? "sí" : "parcial"),
   },
 };
 

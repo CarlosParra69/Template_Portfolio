@@ -123,19 +123,3 @@ test("las letras del nombre reaccionan al cursor", async ({ page }) => {
   await expect.poll(settings).toMatch(/"wdth" 1(0[5-9]|10)/);
   await expect(page.getByRole("heading", { level: 1, name: "Carlos Parra" })).toBeVisible();
 });
-
-test("cambiar la dona usa una transición de vista", async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = document.startViewTransition.bind(document);
-    Object.assign(window, { transitions: 0 });
-    document.startViewTransition = (update) => {
-      (window as unknown as { transitions: number }).transitions += 1;
-      return original(update);
-    };
-  });
-  await page.goto("/");
-  await expect(lens(page)).toBeAttached();
-  await page.getByRole("button", { name: "Backend" }).click();
-  await expect(page.getByRole("button", { name: "Backend" })).toHaveAttribute("aria-pressed", "true");
-  expect(await page.evaluate(() => (window as unknown as { transitions: number }).transitions)).toBe(1);
-});

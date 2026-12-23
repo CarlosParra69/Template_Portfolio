@@ -1,5 +1,4 @@
 import { SectionTitle } from "@/components/ui/section-title";
-import { CommitDonut } from "@/components/charts/commit-donut";
 import { ExternalLink } from "lucide-react";
 import { PlacementDemo } from "@/components/demo/placement-demo";
 import { placementTest, ui } from "@/lib/content";
@@ -50,8 +49,6 @@ export function FeaturedProject() {
           </p>
         </div>
       </div>
-
-      <CommitDonut />
     </section>
   );
 }

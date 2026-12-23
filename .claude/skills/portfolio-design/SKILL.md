@@ -23,7 +23,7 @@ Tipografías (`app/layout.tsx`): Mona Sans en títulos y texto (ejes `wght` y `w
 
 ## Vidrio líquido
 
-- Solo en lo que flota: encabezado, terminal, archivo de reglas, gráfica y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
+- Solo en lo que flota: encabezado, terminal, archivo de reglas y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
 - Receta: tinte translúcido, `blur` 18px y `saturate` 1.7, brillo `::before` en `--gx`/`--gy` que sigue al cursor.
 - En Chromium se suma la refracción `url(#liquid-glass)` de `components/effects/glass-filter.tsx`, activada antes de pintar con `data-refraction`.
 - No pongas `overflow: hidden` en un panel con animaciones `view()`: usa `overflow: clip`.

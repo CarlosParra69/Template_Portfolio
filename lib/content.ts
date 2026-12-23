@@ -184,11 +184,6 @@ export const demo = {
   },
 };
 
-export const commitStats: { id: "frontend" | "backend"; label: string; carlos: number; nicolas: number }[] = [
-  { id: "frontend", label: "Frontend", carlos: 72, nicolas: 51 },
-  { id: "backend", label: "Backend", carlos: 33, nicolas: 30 },
-];
-
 // Recomendaciones para pedir correcciones a un agente.
 export const agentRules = [
   "Describe qué esperabas y qué pasó; «no funciona» no basta.",
@@ -325,15 +320,6 @@ export const ui: Record<string, string> = {
   gradingTitle: "Cómo califica la IA",
   gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",
   levelsLabel: "Niveles",
-  chartTitle: "Commits del proyecto",
-  chartNote: "Cuenta commits, no el tamaño del aporte. Excluye merges y el generador de código.",
-  chartSelectorLabel: "Parte del proyecto",
-  chartCarlos: "Carlos Parra",
-  chartNicolas: "Nicolás",
-  chartTableCaption: "Commits por autor",
-  chartAuthor: "Autor",
-  chartCommits: "Commits",
-  chartShare: "Porcentaje",
   agentsTitle: "Cómo superviso agentes de IA",
   agentsIntro:
     "Trabajo con agentes que escriben código y soy quien decide si se entrega. Una corrección mal pedida trae otra ronda: esto es lo que conviene cuidar al pedirla.",
@@ -386,9 +372,5 @@ export const techniqueTexts = {
   terminal: {
     name: "Terminal interactiva",
     how: "Los comandos son una función pura con pruebas unitarias; el componente solo dibuja la respuesta. Al cargar teclea whoami letra por letra.",
-  },
-  donut: {
-    name: "Gráfica de commits",
-    how: "Dos círculos SVG con el trazo cortado a la medida de cada autor. Los porcentajes usan el método del resto mayor para sumar 100.",
   },
 };
