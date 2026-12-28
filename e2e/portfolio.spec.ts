@@ -30,7 +30,7 @@ test("muestra las soluciones en producción", async ({ page }) => {
   await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
   await expect(section.locator(`a[href="${projects.foundation.liveUrl}"]`)).toBeAttached();
 
-  // De la aplicación de contratación solo se muestra la pantalla de entrada, sin enlace.
+  // De la aplicación de contratación solo se muestra la portada, sin enlace.
   const hiring = section.getByRole("article", { name: projects.hiring.title });
   const entry = hiring.getByRole("img", { name: projects.hiring.imageAlt });
   await entry.scrollIntoViewIfNeeded();
