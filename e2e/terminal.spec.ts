@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { agentRules, profile, ui } from "../lib/content";
+import { profile, services, ui } from "../lib/content";
 
 const log = (page: Page) => page.getByRole("log");
 const run = async (page: Page, command: string) => {
@@ -18,10 +18,10 @@ test("teclea whoami al cargar y dice desde qué dispositivo se mira", async ({ p
   await expect(log(page)).toContainText(`${ui.terminalDevice}: PC`);
 });
 
-test("agentes y Enter muestra la primera regla", async ({ page }) => {
+test("soluciones y Enter lista en qué puede ayudar", async ({ page }) => {
   await ready(page);
-  await run(page, "agentes");
-  await expect(log(page)).toContainText(agentRules[0]);
+  await run(page, "soluciones");
+  await expect(log(page)).toContainText(services[0].name);
 });
 
 test("el botón cv descarga el currículum", async ({ page }) => {
@@ -34,7 +34,7 @@ test("el botón cv descarga el currículum", async ({ page }) => {
 test("proyectos desplaza hasta el proyecto y clear limpia", async ({ page }) => {
   await ready(page);
   await run(page, "proyectos");
-  await expect(page.locator("#titulo-proyecto")).toBeInViewport();
+  await expect(page.locator("#titulo-proyectos")).toBeInViewport();
   await run(page, "clear");
   await expect(log(page)).toBeEmpty();
 });

@@ -1,8 +1,8 @@
-import { agentRules, experience, placementTest, profile, ui } from "@/lib/content";
+import { experience, profile, projects, services, ui } from "@/lib/content";
 import type { DeviceKind } from "@/lib/device";
 
 export type TerminalAction = { type: "scroll"; target: string } | { type: "download"; href: string } | { type: "clear" };
-export const COMMANDS = ["help", "whoami", "proyectos", "experiencia", "agentes", "cv", "contacto", "clear"] as const;
+export const COMMANDS = ["help", "whoami", "proyectos", "experiencia", "soluciones", "cv", "contacto", "clear"] as const;
 
 type Command = (typeof COMMANDS)[number];
 type Result = { lines: string[]; action?: TerminalAction };
@@ -12,7 +12,7 @@ const help: Record<Command, string> = {
   whoami: ui.terminalHelpWhoami,
   proyectos: ui.terminalHelpProyectos,
   experiencia: ui.terminalHelpExperiencia,
-  agentes: ui.terminalHelpAgentes,
+  soluciones: ui.terminalHelpSoluciones,
   cv: ui.terminalHelpCv,
   contacto: ui.terminalHelpContacto,
   clear: ui.terminalHelpClear,
@@ -24,8 +24,8 @@ const commands: Record<Command, (device: DeviceKind) => Result> = {
     lines: [profile.name, profile.headline, profile.location, `${ui.terminalDevice}: ${device}`],
   }),
   proyectos: () => ({
-    lines: [placementTest.title, ui.terminalGoingProjects],
-    action: { type: "scroll", target: "#placement-test" },
+    lines: [...Object.values(projects).map((project) => `- ${project.title}`), ui.terminalGoingProjects],
+    action: { type: "scroll", target: "#proyectos" },
   }),
   experiencia: () => ({
     lines: [
@@ -35,7 +35,7 @@ const commands: Record<Command, (device: DeviceKind) => Result> = {
     ],
     action: { type: "scroll", target: "#experiencia" },
   }),
-  agentes: () => ({ lines: agentRules.map((rule, index) => `${index + 1}. ${rule}`) }),
+  soluciones: () => ({ lines: services.map((service) => `- ${service.name}`) }),
   cv: () => ({ lines: [ui.terminalDownloadingCv], action: { type: "download", href: profile.cvPath } }),
   contacto: () => ({
     lines: [profile.email, `WhatsApp: ${profile.phone}`, profile.linkedinUrl, ...profile.githubUrls],

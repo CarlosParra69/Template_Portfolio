@@ -11,7 +11,7 @@ test("muestra nombre y titular sin errores de consola", async ({ page }) => {
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Carlos Parra");
   await expect(
-    page.getByText("Desarrollador Full Stack · Programación agéntica y supervisión de agentes de IA").first(),
+    page.getByText("Desarrollador Full Stack · Soluciones con IA y automatización para negocios").first(),
   ).toBeVisible();
   expect(errors).toEqual([]);
 });

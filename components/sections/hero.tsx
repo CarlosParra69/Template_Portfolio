@@ -5,7 +5,7 @@ import { Terminal } from "@/components/terminal/terminal";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { HowItWorks } from "@/components/ui/how-it-works";
 import { TypingTitles } from "@/components/ui/typing-titles";
-import { profile, ui } from "@/lib/content";
+import { intro, profile, ui } from "@/lib/content";
 
 export function Hero() {
   return (
@@ -26,7 +26,8 @@ export function Hero() {
         <NameTitle text={profile.name} className="display mt-6 text-[clamp(3.25rem,13vw,7.5rem)] leading-[0.88]" />
         <p className="sr-only">{profile.headline}</p>
         <TypingTitles titles={profile.titles} className="mt-5 text-[clamp(1rem,4.6vw,1.5rem)] leading-snug font-semibold whitespace-nowrap" />
-        <p className="mt-3 max-w-md text-muted">{profile.location}</p>
+        <p className="mt-4 max-w-xl text-pretty">{intro}</p>
+        <p className="mt-2 max-w-md text-sm text-muted">{profile.location}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={profile.cvPath} download className="btn btn-primary">
             <Download aria-hidden="true" className="size-4" />

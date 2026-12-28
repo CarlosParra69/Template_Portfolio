@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { placementTest, profile, sgdis } from "../lib/content";
+import { profile, projects, sgdis } from "../lib/content";
 
 // Los nombres y cifras privados viven fuera de git, para que la propia prueba no los publique.
 const privateTerms = existsSync("docs/terminos-privados.txt")
@@ -20,7 +20,8 @@ test("enlaces de contacto, CV, título y proyectos presentes", async ({ page }) 
     ...profile.githubUrls,
     profile.cvPath,
     profile.diplomaPath,
-    placementTest.liveUrl,
+    projects.placementTest.liveUrl,
+    projects.foundation.liveUrl,
     sgdis.repoUrl,
   ];
   for (const href of hrefs) {

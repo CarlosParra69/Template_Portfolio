@@ -2,7 +2,7 @@
 
 import { Camera, Check, Clock, Download, Mic, Monitor, Play, QrCode, ScanFace } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { demo, placementTest, type DemoScene } from "@/lib/content";
+import { demo, type DemoScene } from "@/lib/content";
 import { cx } from "@/lib/cx";
 
 // Cada animación arranca en el milisegundo `--d` desde que la escena aparece.
@@ -291,9 +291,9 @@ function Grading() {
         <span className="d-spinner" />
         <p className="d-title">{grading.title}</p>
         <div className="d-card d-bars">
-          {placementTest.criteria.map((criterion, index) => (
-            <p key={criterion.name}>
-              <span>{criterion.name}</span>
+          {grading.criteria.map((criterion, index) => (
+            <p key={criterion}>
+              <span>{criterion}</span>
               <span className="d-track">
                 <span className="d-fill" style={at(300 + index * 350, { "--len": "900ms", "--to": grading.scores[index] / 100 })} />
               </span>

@@ -5,8 +5,8 @@ import { GlassPanel } from "@/components/ui/glass-panel";
 import { profile, ui } from "@/lib/content";
 
 const navigation = [
-  { href: "#placement-test", label: ui.navProject },
-  { href: "#agentes", label: ui.navAgents },
+  { href: "#soluciones", label: ui.navServices },
+  { href: "#proyectos", label: ui.navProject },
   { href: "#experiencia", label: ui.navExperience },
   { href: "#habilidades", label: ui.navSkills },
   { href: "#formacion", label: ui.navEducation },

@@ -3,18 +3,17 @@
 
 export const profile = {
   name: "Carlos Parra",
-  headline: "Desarrollador Full Stack · Programación agéntica y supervisión de agentes de IA",
+  headline: "Desarrollador Full Stack · Soluciones con IA y automatización para negocios",
   // Se teclean en la portada. Cada uno sale de trabajo hecho en Immiland o en proyectos propios.
   titles: [
     "Desarrollador Full Stack",
-    "Programación agéntica",
-    "Supervisión de agentes de IA",
+    "Soluciones con IA",
+    "Automatización de tareas",
+    "Soluciones para negocios",
+    "Aplicaciones y páginas web",
+    "Integración de herramientas",
     "AI Engineering",
     "AI Trainer",
-    "Backend con NestJS",
-    "Frontend con React",
-    "DevOps en VPS Linux",
-    "Automatización e integraciones",
   ],
   location: "Bogotá, Colombia. Trabajo desde casa, en remoto o híbrido.",
   email: "carlosalbertoparrabejarano@gmail.com",
@@ -28,6 +27,18 @@ export const profile = {
   diplomaPreview: "/education/titulo-sena.png",
 };
 
+export const intro =
+  "Hola, me llamo Carlos. Creo soluciones digitales para negocios: aplicaciones web, herramientas con inteligencia artificial y automatizaciones que hacen solas las tareas repetitivas.";
+
+export const services = [
+  { id: "ai", name: "Soluciones con IA", detail: "Herramientas que leen, califican y responden, para que el equipo dedique su tiempo a decidir." },
+  { id: "tasks", name: "Automatización de tareas", detail: "Correos, hojas de cálculo, recordatorios y campañas que se ejecutan solos." },
+  { id: "web", name: "Aplicaciones y páginas web", detail: "Desde una página de presentación hasta una plataforma completa, en celular y computador." },
+  { id: "process", name: "Procesos en línea", detail: "Trámites como contratar un servicio o presentar un examen, paso a paso y fáciles de seguir." },
+  { id: "links", name: "Integraciones", detail: "Conecto lo que el negocio ya usa: correo, chat, videollamadas, tableros y firma electrónica." },
+  { id: "deploy", name: "Puesta en producción", detail: "Publico la solución en internet, la protejo y dejo copias de respaldo." },
+] as const;
+
 export const experience = {
   company: "Immiland Canada",
   period: "Enero 2026 – actualidad",
@@ -36,39 +47,43 @@ export const experience = {
     { title: "Practicante de Tecnología, contrato de aprendizaje SENA", period: "Enero – julio 2026" },
   ],
   bullets: [
-    "Coautor, junto con Nicolás, de la plataforma gratuita de exámenes de inglés y francés de Planeta Immiland Education: examen adaptativo, proctoring, certificados PDF verificables por QR y rutas personalizadas.",
-    "Desarrollé en Python (FastAPI, scikit-learn) el modelo de IA que califica en producción esos exámenes.",
-    "Rediseñé la interfaz y el flujo multipaso de una aplicación de contratación (React, TypeScript).",
-    "Backend con NestJS y PostgreSQL: autenticación y permisos, tiempo real con WebSockets y automatizaciones.",
-    "Integraciones con Slack, Gmail API, Google Meet, Monday y firma electrónica.",
-    "DevOps y seguridad: Docker, GitHub Actions, Nginx, VPS Ubuntu (UFW, fail2ban, SSH con llave, acceso por IP autorizada), Cloudflare, SSL, DNS y backups.",
-    "Automatizaciones con Google Apps Script: plantillas de correo, hojas de cálculo tipo CRM, tareas programadas y campañas de ofertas educativas.",
+    "Construí, junto con Nicolás, la plataforma gratuita de exámenes de inglés y francés de Planeta Immiland Education.",
+    "Desarrollé la inteligencia artificial que califica esos exámenes.",
+    "Rediseñé el paso a paso con el que se contrata un trámite de visado canadiense.",
+    "Conecté las herramientas de trabajo del equipo: correo, chat, videollamadas, tableros y firma electrónica.",
+    "Automatizo tareas repetitivas: correos, hojas de seguimiento y campañas de ofertas educativas.",
+    "Publico las aplicaciones en servidores, las protejo y hago copias de respaldo.",
   ],
 };
 
-export const placementTest = {
-  title: "Placement Test de inglés y francés",
-  summary:
-    "Examen gratuito, en producción, para Planeta Immiland Education. Al terminar, cada persona recibe su nivel en CEFR y CLB, un certificado PDF verificable por QR y una ruta de aprendizaje.",
-  liveUrl: "https://app.planetaimmilandeducation.com",
-  contributions: [
-    "Motor adaptativo que ajusta las preguntas al nivel de quien responde.",
-    "Proctoring: cámara, micrófono, pantalla compartida e infracciones.",
-    "Temporizador con pausa y reanudación sincronizadas con el servidor.",
-    "Certificados PDF con verificación pública por QR.",
-    "Rutas y ofertas personalizadas según el resultado.",
-    "Recuperación de contraseña, correos automáticos e idiomas.",
-    "Reconocimiento de voz y compatibilidad con Safari.",
-    "Modelo de IA en Python que califica las respuestas abiertas.",
-  ],
-  criteria: [
-    { name: "Realización de la tarea", weight: 25 },
-    { name: "Coherencia y cohesión", weight: 20 },
-    { name: "Adecuación sociolingüística", weight: 15 },
-    { name: "Rango léxico", weight: 20 },
-    { name: "Morfosintaxis", weight: 20 },
-  ],
-  levels: ["A1", "A1+", "A2", "A2+", "B1", "B1+", "B2", "B2+"],
+/** Soluciones en las que Carlos ha trabajado y que hoy están en producción. */
+export const projects = {
+  placementTest: {
+    title: "Placement Test de inglés y francés",
+    figure: "2500+ usuarios",
+    summary:
+      "Examen de nivel gratuito para Planeta Immiland Education, que construimos Nicolás y yo. Al terminar, cada persona recibe su nivel, un certificado y los cursos que le convienen.",
+    features: [
+      "Las preguntas se adaptan al nivel de cada persona.",
+      "La inteligencia artificial califica las respuestas.",
+      "Cámara, micrófono y pantalla cuidan que el resultado sea confiable.",
+      "El certificado se comprueba con un código QR.",
+    ],
+    liveUrl: "https://app.planetaimmilandeducation.com",
+  },
+  foundation: {
+    title: "Immiland Foundation",
+    summary:
+      "Sitio de la fundación para coordinar ayuda humanitaria: donaciones, voluntariado, misiones activas y cuentas a la vista de todos.",
+    liveUrl: "https://immilandfoundation.com",
+    image: "/projects/immiland-foundation.jpg",
+    imageAlt: "Página de inicio de Immiland Foundation",
+  },
+  hiring: {
+    title: "Contratación de visados canadienses",
+    summary:
+      "Rediseño de la aplicación con la que una persona contrata su trámite: pantallas más claras y un paso a paso fácil de seguir.",
+  },
 };
 
 export type DemoScene =
@@ -156,7 +171,7 @@ export const demo = {
     recording: "Grabando",
     transcript: "Last Saturday I visited my family and we cooked lunch together.",
   },
-  grading: { title: "La IA califica las respuestas abiertas", scores: [82, 74, 70, 77, 71], result: "Nivel estimado B1+" },
+  grading: { criteria: ["Realización de la tarea", "Coherencia y cohesión", "Adecuación sociolingüística", "Rango léxico", "Morfosintaxis"], title: "La IA califica las respuestas abiertas", scores: [82, 74, 70, 77, 71], result: "Nivel estimado B1+" },
   level: {
     steps: ["Consentimiento", "Identidad", "Examen", "Resultados"],
     title: "Tu nivel certificado",
@@ -195,23 +210,6 @@ export const demo = {
     certificate: "Certificado verificable por QR",
   },
 };
-
-// Recomendaciones para pedir correcciones a un agente.
-export const agentRules = [
-  "Describe qué esperabas y qué pasó; «no funciona» no basta.",
-  "Da los pasos para repetir el fallo y pega el error completo.",
-  "Pide la causa antes del arreglo, para que no tape el síntoma.",
-  "Delimita el alcance: qué puede tocar y qué debe quedar igual.",
-  "Di cómo se comprobará que quedó bien.",
-  "Pide una corrección a la vez.",
-];
-
-export const verificationSteps = [
-  { title: "Exige la prueba", detail: "El test que reproduce el fallo debe pasar, y los demás también." },
-  { title: "Pruébalo como usuario real", detail: "Recorre el flujo completo, no solo la parte corregida." },
-  { title: "Pregunta qué quedó sin verificar", detail: "Así sabes qué te toca revisar a ti." },
-  { title: "Guarda lo aprendido", detail: "Déjalo escrito como regla para que el fallo no se repita." },
-];
 
 export const skillGroups: { group: string; items: { name: string; icon?: string }[] }[] = [
   {
@@ -254,7 +252,7 @@ export const skillGroups: { group: string; items: { name: string; icon?: string 
     ],
   },
   {
-    group: "Agentes de IA",
+    group: "Herramientas de IA",
     items: [
       { name: "Claude Code", icon: "claude" },
       { name: "Cursor", icon: "cursor" },
@@ -311,12 +309,12 @@ export const sgdis = {
 export const ui: Record<string, string> = {
   siteTitle: "Carlos Parra, desarrollador Full Stack",
   siteDescription:
-    "Portafolio de Carlos Parra: desarrollo full stack, programación agéntica y supervisión de agentes de IA.",
+    "Portafolio de Carlos Parra: aplicaciones web, soluciones con inteligencia artificial y automatización para negocios.",
   skipToContent: "Saltar al contenido",
   navLabel: "Secciones",
   menu: "Menú",
-  navProject: "Proyecto",
-  navAgents: "Agentes",
+  navServices: "Soluciones",
+  navProject: "Proyectos",
   navExperience: "Experiencia",
   navSkills: "Habilidades",
   navEducation: "Formación",
@@ -329,15 +327,10 @@ export const ui: Record<string, string> = {
   photoAlt: "Foto de Carlos Parra",
   lightMode: "Modo claro",
   liveDemo: "Ver en producción",
-  contributionsTitle: "Lo que construí",
-  gradingTitle: "Cómo califica la IA",
-  gradingIntro: "Cada respuesta abierta se puntúa con cinco criterios y se ubica en un nivel.",
-  levelsLabel: "Niveles",
-  agentsTitle: "Cómo superviso agentes de IA",
-  agentsIntro:
-    "Trabajo con agentes que escriben código y soy quien decide si se entrega. Una corrección mal pedida trae otra ronda: esto es lo que conviene cuidar al pedirla.",
-  agentRulesFile: "pedir-correcciones.md",
-  verificationTitle: "Cuando el agente responda",
+  servicesTitle: "En qué te puedo ayudar",
+  servicesIntro: "Trabajo en tres mundos que se cruzan: desarrollo de software, inteligencia artificial y automatización de negocios.",
+  projectsTitle: "Soluciones reales en producción",
+  projectsIntro: "Proyectos en los que he trabajado y que hoy usan personas reales.",
   experienceTitle: "Experiencia",
   skillsTitle: "Habilidades y herramientas",
   languagesTitle: "Idiomas",
@@ -347,7 +340,7 @@ export const ui: Record<string, string> = {
   repoLink: "Ver repositorio",
   teamTitle: "Equipo de 4",
   contactTitle: "Hablemos",
-  contactIntro: "Colaboro en proyectos de desarrollo full stack y agentes de IA.",
+  contactIntro: "¿Tienes una idea o una tarea que quieras automatizar? Escríbeme.",
   howItWorks: "¿Cómo está hecho?",
   close: "Cerrar",
   techniqueCode: "Código de este sitio",
@@ -364,15 +357,15 @@ export const ui: Record<string, string> = {
   terminalHelpIntro: "Comandos disponibles:",
   terminalHelpHelp: "muestra esta ayuda",
   terminalHelpWhoami: "quién soy",
-  terminalHelpProyectos: "va al proyecto destacado",
+  terminalHelpProyectos: "va a las soluciones en producción",
   terminalHelpExperiencia: "va a mi experiencia",
-  terminalHelpAgentes: "cómo pedir correcciones a un agente",
+  terminalHelpSoluciones: "en qué te puedo ayudar",
   terminalHelpCv: "descarga mi CV",
   terminalHelpContacto: "cómo contactarme",
   terminalHelpClear: "limpia la pantalla",
   terminalNotFound: "comando no encontrado",
   terminalTryHelp: "Escribe help para ver los comandos.",
-  terminalGoingProjects: "Abriendo el proyecto destacado…",
+  terminalGoingProjects: "Abriendo los proyectos…",
   terminalGoingExperience: "Abriendo la experiencia…",
   terminalDownloadingCv: "Descargando el CV…",
 };

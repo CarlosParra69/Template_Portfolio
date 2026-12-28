@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { agentRules, profile } from "@/lib/content";
+import { profile, services } from "@/lib/content";
 import { COMMANDS, runCommand } from "@/lib/terminal";
 
 const ctx = { device: "PC" } as const;
@@ -27,8 +27,8 @@ describe("runCommand", () => {
     expect(Math.max(...lines.map((line) => line.length))).toBeLessThanOrEqual(80);
   });
 
-  test("agentes lista las reglas", () => {
-    expect(text("agentes")).toContain(agentRules[0]);
+  test("soluciones lista en qué puede ayudar", () => {
+    for (const service of services) expect(text("soluciones")).toContain(service.name);
   });
 
   test("contacto da correo y WhatsApp", () => {
@@ -38,7 +38,7 @@ describe("runCommand", () => {
 
   test("cv descarga, proyectos y experiencia desplazan, clear limpia", () => {
     expect(runCommand("cv", ctx).action).toEqual({ type: "download", href: profile.cvPath });
-    expect(runCommand("proyectos", ctx).action).toEqual({ type: "scroll", target: "#placement-test" });
+    expect(runCommand("proyectos", ctx).action).toEqual({ type: "scroll", target: "#proyectos" });
     expect(runCommand("experiencia", ctx).action).toEqual({ type: "scroll", target: "#experiencia" });
     expect(runCommand("clear", ctx).action).toEqual({ type: "clear" });
   });

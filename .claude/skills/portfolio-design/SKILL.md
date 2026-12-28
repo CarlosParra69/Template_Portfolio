@@ -25,7 +25,7 @@ Hay tema oscuro (por defecto) y claro, con botón en el encabezado (`components/
 
 ## Vidrio líquido
 
-- Solo en lo que flota: encabezado, terminal, archivo de reglas y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
+- Solo en lo que flota: encabezado, terminal y diálogos. Se usa con `components/ui/glass-panel.tsx` o la clase `.glass`; `.glass-strong` cuando encima de capturas claras hay que leer.
 - Receta: tinte translúcido, `blur` 18px y `saturate` 1.7, brillo `::before` en `--gx`/`--gy` que sigue al cursor.
 - En Chromium se suma la refracción `url(#liquid-glass)` de `components/effects/glass-filter.tsx`, activada antes de pintar con `data-refraction`.
 - No pongas `overflow: hidden` en un panel con animaciones `view()`: usa `overflow: clip`.
@@ -64,7 +64,8 @@ Cada efecto nuevo trae su ficha:
 ## Contenido
 
 - Todo texto visible sale de `lib/content.ts`, en español con ortografía completa.
-- Nunca: «ingeniero» (Carlos es tecnólogo), «busco trabajo», cifras de usuarios, nombres internos, ni capturas o cifras de proyectos privados. Del coautor, solo «Nicolás».
+- Lenguaje para reclutadores: qué soluciones ofrece y para qué negocio, sin jerga; las tecnologías van solo en habilidades.
+- Nunca: «ingeniero» (Carlos es tecnólogo), «busco trabajo», nombres internos, ni capturas o cifras de proyectos privados. La única cifra de usuarios es «2500+» del Placement Test, publicada porque Carlos la pidió. De la aplicación de contratación, solo la descripción. Del coautor, solo «Nicolás».
 - Sin etiquetas en mayúsculas sobre los títulos, sin datos unidos con puntos medios, sin flechas en enlaces.
 - La lista de términos privados vive en `docs/terminos-privados.txt`, fuera de git; `e2e/content.spec.ts` la usa.
 

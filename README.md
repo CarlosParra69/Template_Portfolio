@@ -1,6 +1,6 @@
 # Portafolio de Carlos Parra
 
-Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético, una demo animada del Placement Test y fichas «¿Cómo está hecho?».
+Una página con Next.js 16, React 19, TypeScript y Tailwind CSS 4: vidrio líquido, fondo WebGL2, terminal interactiva, cursor magnético, soluciones en producción con una demo animada del Placement Test y fichas «¿Cómo está hecho?».
 
 ## Correrlo
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { agentRules, ui } from "../lib/content";
+import { ui } from "../lib/content";
 import { techniques } from "../lib/techniques";
 
 test("Enter abre la ficha, Escape la cierra y el foco vuelve al botón", async ({ page }) => {
@@ -26,17 +26,4 @@ test("cada efecto tiene su ficha con código y soporte del navegador", async ({ 
     await dialog.getByRole("button", { name: ui.close }).click();
     await expect(dialog).toBeHidden();
   }
-});
-
-test("la sección de agentes ya no trae el aviso ni la lista de efectos", async ({ page }) => {
-  await page.goto("/");
-  const section = page.locator("#agentes");
-  await expect(section.locator("button")).toHaveCount(0);
-  await expect(section).not.toContainText("Claude Code");
-});
-
-test("las recomendaciones se muestran como un archivo", async ({ page }) => {
-  await page.goto("/");
-  const file = page.getByRole("figure", { name: ui.agentRulesFile });
-  await expect(file.getByRole("listitem")).toHaveCount(agentRules.length);
 });
