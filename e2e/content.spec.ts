@@ -22,6 +22,7 @@ test("enlaces de contacto, CV, título y proyectos presentes", async ({ page }) 
     profile.diplomaPath,
     projects.placementTest.liveUrl,
     projects.foundation.liveUrl,
+    projects.hiring.liveUrl,
     sgdis.repoUrl,
   ];
   for (const href of hrefs) {

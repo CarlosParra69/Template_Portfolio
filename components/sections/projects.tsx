@@ -69,6 +69,7 @@ export function Projects() {
             {hiring.title}
           </h3>
           <p className="lead">{hiring.summary}</p>
+          <LiveLink href={hiring.liveUrl} />
         </div>
         <Capture src={hiring.image} alt={hiring.imageAlt} />
       </article>

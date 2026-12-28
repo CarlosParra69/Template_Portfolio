@@ -83,6 +83,7 @@ export const projects = {
     title: "Contratación de visados canadienses",
     summary:
       "Rediseño de la aplicación con la que una persona contrata su trámite: pantallas más claras y un paso a paso fácil de seguir.",
+    liveUrl: "https://flow.immiland.app/",
     image: "/projects/immiland-flow-inicio.jpg",
     imageAlt: "Página de inicio de la aplicación de contratación",
   },
