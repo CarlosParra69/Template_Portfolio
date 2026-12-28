@@ -30,9 +30,12 @@ test("muestra las soluciones en producción", async ({ page }) => {
   await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
   await expect(section.locator(`a[href="${projects.foundation.liveUrl}"]`)).toBeAttached();
 
-  // El rediseño de la aplicación de contratación es privado: ni captura ni enlace.
+  // De la aplicación de contratación solo se muestra la pantalla de entrada, sin enlace.
   const hiring = section.getByRole("article", { name: projects.hiring.title });
-  await expect(hiring.locator("img, a")).toHaveCount(0);
+  const entry = hiring.getByRole("img", { name: projects.hiring.imageAlt });
+  await entry.scrollIntoViewIfNeeded();
+  await expect.poll(() => entry.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+  await expect(hiring.locator("a")).toHaveCount(0);
 });
 
 test("ya no detalla criterios de calificación ni cuenta commits", async ({ page }) => {
