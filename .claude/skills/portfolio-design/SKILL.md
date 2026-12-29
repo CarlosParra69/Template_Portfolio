@@ -65,7 +65,7 @@ Cada efecto nuevo trae su ficha:
 
 - Todo texto visible sale de `lib/content.ts`, en español con ortografía completa.
 - Lenguaje para reclutadores: qué soluciones ofrece y para qué negocio, sin jerga; las tecnologías van solo en habilidades.
-- Nunca: «ingeniero» (Carlos es tecnólogo), «busco trabajo», nombres internos, ni capturas o cifras de proyectos privados. La única cifra de usuarios es «2500+» del Placement Test, publicada porque Carlos la pidió. De la aplicación de contratación, solo la descripción, la portada y el enlace a la aplicación. Del coautor, solo «Nicolás».
+- Nunca: «ingeniero» (Carlos es tecnólogo), «busco trabajo», nombres internos, ni capturas o cifras de proyectos privados. La única cifra de usuarios es «2500+» del Placement Test, publicada porque Carlos la pidió. De la aplicación de contratación, solo la descripción, la portada y el enlace a la aplicación. No se nombra a quien construyó el examen junto a Carlos.
 - Sin etiquetas en mayúsculas sobre los títulos, sin datos unidos con puntos medios, sin flechas en enlaces.
 - La lista de términos privados vive en `docs/terminos-privados.txt`, fuera de git; `e2e/content.spec.ts` la usa.
 

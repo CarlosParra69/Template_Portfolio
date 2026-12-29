@@ -47,7 +47,7 @@ export const experience = {
     { title: "Practicante de Tecnología, contrato de aprendizaje SENA", period: "Enero – julio 2026" },
   ],
   bullets: [
-    "Ayudé a construir, junto con Nicolás, la plataforma gratuita de exámenes de inglés y francés de Planeta Immiland Education, probando funcionalidades y manejando errores.",
+    "Ayudé a construir la plataforma gratuita de exámenes de inglés y francés de Planeta Immiland Education, probando funcionalidades y manejando errores.",
     "Desarrollé la inteligencia artificial que califica esos exámenes.",
     "Rediseñé el paso a paso con el que se contrata un trámite de visado canadiense.",
     "Conecté las herramientas de trabajo del equipo: correo, chat, videollamadas, tableros y firma electrónica.",
@@ -62,7 +62,7 @@ export const projects = {
     title: "Placement Test de inglés y francés",
     figure: "2500+ usuarios",
     summary:
-      "Examen de nivel gratuito para Planeta Immiland Education. Ayudé a construirlo junto con Nicolás, probando funcionalidades y manejando errores. Al terminar, cada persona recibe su nivel, un certificado y los cursos que le convienen.",
+      "Examen de nivel gratuito para Planeta Immiland Education. Ayudé a construirlo, probando funcionalidades y manejando errores. Al terminar, cada persona recibe su nivel, un certificado y los cursos que le convienen.",
     features: [
       "Las preguntas se adaptan al nivel de cada persona.",
       "La inteligencia artificial califica las respuestas.",

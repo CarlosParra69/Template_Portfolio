@@ -38,6 +38,11 @@ test("muestra las soluciones en producción", async ({ page }) => {
   await expect(hiring.getByRole("link", { name: ui.liveDemo })).toHaveAttribute("href", projects.hiring.liveUrl);
 });
 
+test("no nombra a terceros del examen", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("body")).not.toContainText(/nicol[aá]s/i);
+});
+
 test("ya no detalla criterios de calificación ni cuenta commits", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".meter")).toHaveCount(0);
